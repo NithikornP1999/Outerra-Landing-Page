@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment | Outerra Travel</title>
+  <meta name="description" content="How to pay for your Outerra Travel trip: deposit, balance, PromptPay, bank transfer and online card payment (coming soon).">
+  <meta name="theme-color" content="#2A3140">
+  <link rel="icon" type="image/png" href="assets/logo/mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/stock/banner-payment.jpg">
+  <link rel="stylesheet" href="css/styles.css?v=20261204">
+</head>
+<body data-page="payment" data-title="title.payment">
+<main id="main" tabindex="-1">
+  <section class="page-hero" aria-labelledby="pageTitle">
+    <div class="page-hero-frame">
+      <img class="hero-img" src="assets/img/stock/banner-payment.jpg" alt="" width="1800" height="1200" fetchpriority="high" style="object-position:center 50%">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <p class="eyebrow eyebrow-light" data-i18n="pay.eyebrow">Payment</p>
+        <h1 id="pageTitle" class="page-title" data-i18n-html="pay.title">Paying for your <em>trip</em></h1>
+        <p class="page-lede" data-i18n="pay.lede">Simple, secure steps from deposit to departure. We only ask for payment after your seat is confirmed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-after-hero">
+    <div class="container">
+      <ol class="pay-steps">
+        <li><span class="pay-step-num">1</span><div><h2 data-i18n="pay.s1t"></h2><p data-i18n="pay.s1d"></p></div></li>
+        <li><span class="pay-step-num">2</span><div><h2 data-i18n="pay.s2t"></h2><p data-i18n="pay.s2d"></p></div></li>
+        <li><span class="pay-step-num">3</span><div><h2 data-i18n="pay.s3t"></h2><p data-i18n="pay.s3d"></p></div></li>
+      </ol>
+
+      <div class="pay-layout">
+        <div>
+          <h2 class="sub-title" data-i18n="pay.methodsTitle">Ways to pay</h2>
+          <ul class="pay-methods">
+            <li><span class="pay-icon"><svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg></span><div><h3 data-i18n="pay.m1t"></h3><p data-i18n="pay.m1d"></p></div></li>
+            <li><span class="pay-icon"><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg></span><div><h3 data-i18n="pay.m2t"></h3><p data-i18n="pay.m2d"></p></div></li>
+            <li class="is-soon"><span class="pay-icon"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span><div><h3><span data-i18n="pay.m3t"></span> <span class="soon-badge" data-i18n="pay.soon"></span></h3><p data-i18n="pay.m3d"></p></div></li>
+          </ul>
+        </div>
+
+        <!-- ============================================================
+             RESERVED: ONLINE PAYMENT
+             Put your payment gateway here (e.g. Omise, 2C2P, GB Prime Pay,
+             Stripe). Replace the contents of #paymentWidget with the
+             provider's checkout button or embedded form.
+             ============================================================ -->
+        <aside class="pay-online" aria-labelledby="payOnlineTitle">
+          <span class="pay-online-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+          <h2 id="payOnlineTitle" data-i18n="pay.onlineTitle">Online payment</h2>
+          <p data-i18n="pay.onlineText"></p>
+          <div id="paymentWidget" class="payment-widget">
+            <button class="btn btn-gold btn-block" type="button" disabled aria-disabled="true">
+              <svg class="icon" aria-hidden="true"><use href="#i-card"/></svg><span data-i18n="pay.onlineBtn">Pay online (coming soon)</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="pay-cancel" aria-labelledby="cancelTitle">
+        <h2 id="cancelTitle" class="sub-title" data-i18n="pay.cancelTitle">Cancellation</h2>
+        <p class="pay-cancel-lede" data-i18n="pay.cancelLede"></p>
+        <div class="pay-cancel-grid">
+          <ul class="tier-list">
+            <li data-i18n="pay.c1"></li>
+            <li data-i18n="pay.c2"></li>
+            <li data-i18n="pay.c3"></li>
+            <li class="tier-note" data-i18n="pay.c4"></li>
+          </ul>
+          <ul class="dash-list">
+            <li data-i18n="pay.o1"></li>
+            <li data-i18n="pay.o2"></li>
+            <li data-i18n="pay.o3"></li>
+            <li data-i18n="pay.o4"></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pay-safe">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+        <div><h2 data-i18n="pay.safeTitle"></h2><p data-i18n="pay.safeText"></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/data.js?v=20261204"></script>
+<script src="js/i18n.js?v=20261204"></script>
+<script src="js/layout.js?v=20261204"></script>
+<script src="js/main.js?v=20261204"></script>
+</body>
+</html>

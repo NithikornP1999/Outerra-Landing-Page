@@ -1,0 +1,11 @@
+# Original full-size source files (the site uses the resized copies in assets/)
+Media/
+
+# Archives and local tool settings
+*.zip
+.claude/
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store

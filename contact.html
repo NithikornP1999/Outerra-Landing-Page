@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Outerra Travel</title>
+  <meta name="description" content="Send Outerra Travel an inquiry about any 2027 trip. We reply within one working day.">
+  <meta name="theme-color" content="#2A3140">
+  <link rel="icon" type="image/png" href="assets/logo/mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/tenerife-1600.jpg">
+  <link rel="stylesheet" href="css/styles.css?v=20261204">
+</head>
+<body data-page="contact" data-title="title.contact">
+<main id="main" tabindex="-1">
+  <section class="page-hero" aria-labelledby="pageTitle">
+    <div class="page-hero-frame">
+      <img class="hero-img" src="assets/img/tenerife-1600.jpg" alt="" width="1800" height="1200" fetchpriority="high" style="object-position:center 60%">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <p class="eyebrow eyebrow-light" data-i18n="contact.eyebrow">Plan your trip</p>
+        <h1 id="pageTitle" class="page-title" data-i18n-html="contact.title">Send us an <em>inquiry</em></h1>
+        <p class="page-lede" data-i18n="contact.lede">Tell us which trip you're interested in and we'll get back to you within one working day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-after-hero">
+    <div class="container contact">
+      <div class="contact-form-wrap">
+        <div class="form-errors" id="formErrors" tabindex="-1" hidden>
+          <p><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span data-i18n="form.errSummary">Please fix the following:</span></p>
+          <ul id="formErrorList"></ul>
+        </div>
+
+        <form class="inquiry" id="inquiryForm" novalidate>
+          <div class="field">
+            <label for="fName"><span data-i18n="form.name">Full name</span> <span class="req" aria-hidden="true">*</span></label>
+            <input id="fName" name="name" type="text" autocomplete="name" required aria-describedby="fNameErr">
+            <p class="field-error" id="fNameErr"></p>
+          </div>
+          <div class="field">
+            <label for="fEmail"><span data-i18n="form.email">Email</span> <span class="req" aria-hidden="true">*</span></label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" required aria-describedby="fEmailErr">
+            <p class="field-error" id="fEmailErr"></p>
+          </div>
+          <div class="field">
+            <label for="fPhone"><span data-i18n="form.phone">Phone</span> <span class="req" aria-hidden="true">*</span></label>
+            <input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="fPhoneErr">
+            <p class="field-error" id="fPhoneErr"></p>
+          </div>
+          <div class="field">
+            <label for="fLine" data-i18n="form.line">LINE ID (optional)</label>
+            <input id="fLine" name="line_id" type="text" autocomplete="off">
+          </div>
+          <div class="field field-wide">
+            <label for="fTrip" data-i18n="form.trip">Trip and departure</label>
+            <select id="fTrip" name="trip"></select>
+          </div>
+          <div class="field">
+            <label for="fGuests" data-i18n="form.guests">Travellers</label>
+            <select id="fGuests" name="travellers"></select>
+          </div>
+          <div class="field field-wide">
+            <label for="fMsg" data-i18n="form.msg">Message (optional)</label>
+            <textarea id="fMsg" name="message" rows="4"></textarea>
+          </div>
+          <div class="field-wide form-actions">
+            <button class="btn btn-dark" type="submit" id="formSubmit">
+              <span class="btn-label" data-i18n="form.submit">Send inquiry</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+            <p class="form-note"><span class="req" aria-hidden="true">*</span> <span data-i18n="form.required">Required</span></p>
+          </div>
+        </form>
+
+        <div class="form-success" id="formSuccess" role="status" tabindex="-1" hidden>
+          <span class="success-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <div>
+            <h2 data-i18n="form.okTitle">Thank you, we've got it</h2>
+            <p data-i18n="form.okText">We'll reply within one working day.</p>
+            <button class="btn btn-ghost btn-sm" type="button" id="formAgain" data-i18n="form.again">Send another inquiry</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="contact-card" aria-labelledby="contactCardTitle">
+        <h2 id="contactCardTitle" data-i18n="contact.cardTitle">Talk to a person</h2>
+
+        <!-- Shown until LINE OA is added in js/data.js -->
+        <div class="js-no-line">
+          <p class="contact-card-text" data-i18n="contact.cardText">Send the form, or message us directly on Instagram.</p>
+          <a class="ig-box js-ig" href="#" target="_blank" rel="noopener">
+            <span class="ig-icon"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg></span>
+            <span><strong class="js-ig-handle">@outerra.travel</strong><span data-i18n="cta.ig">Message us on Instagram</span></span>
+            <svg class="icon ig-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+
+        <!-- Shown automatically once lineId/lineUrl are filled in js/data.js -->
+        <div class="js-line-only">
+          <p class="contact-card-text" data-i18n="contact.cardTextLine"></p>
+          <div class="line-box">
+            <!-- Replace with your LINE OA QR code: <img src="assets/line-qr.png" alt="LINE QR code" width="96" height="96"> -->
+            <div class="qr-placeholder" role="img" aria-label="LINE QR code"><svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg></div>
+            <div>
+              <p class="line-id js-line-id"></p>
+              <a class="btn btn-gold btn-sm js-line" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.addLine">Add on LINE</span></a>
+            </div>
+          </div>
+          <a class="ig-box ig-box-sm js-ig" href="#" target="_blank" rel="noopener">
+            <span class="ig-icon"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg></span>
+            <span><strong class="js-ig-handle">@outerra.travel</strong></span>
+          </a>
+        </div>
+
+        <ul class="contact-list">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a class="js-phone" href="#"></a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a class="js-email" href="#"></a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="contact.hours"></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span><span data-i18n="footer.tat"></span> <span class="js-tat"></span></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</main>
+<script src="js/data.js?v=20261204"></script>
+<script src="js/i18n.js?v=20261204"></script>
+<script src="js/layout.js?v=20261204"></script>
+<script src="js/main.js?v=20261204"></script>
+</body>
+</html>

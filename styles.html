@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel styles | Outerra Travel</title>
+  <meta name="description" content="Find an Outerra Travel trip that matches how you like to travel: hiking, history, photography, food and cities, adventure or easy-going.">
+  <meta name="theme-color" content="#2A3140">
+  <link rel="icon" type="image/png" href="assets/logo/mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/stock/banner-styles.jpg">
+  <link rel="stylesheet" href="css/styles.css?v=20261204">
+</head>
+<body data-page="styles" data-title="title.styles">
+<main id="main" tabindex="-1">
+  <section class="page-hero" aria-labelledby="pageTitle">
+    <div class="page-hero-frame">
+      <img class="hero-img" src="assets/img/stock/banner-styles.jpg" alt="" width="1800" height="1200" fetchpriority="high" style="object-position:center 60%">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <p class="eyebrow eyebrow-light" data-i18n="styles.eyebrow">Travel styles</p>
+        <h1 id="pageTitle" class="page-title" data-i18n-html="styles.title">What kind of <em>traveller</em> are you?</h1>
+        <p class="page-lede" data-i18n="styles.lede">Pick a style and we will show you the 2027 departures that suit it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-after-hero section-dark">
+    <div class="container">
+      <p class="loading js-loading" role="status"><span class="spinner spinner-dark" aria-hidden="true"></span><span data-i18n="loading">Loading 2027 trips…</span></p>
+      <ul class="style-grid" id="styleGrid"></ul>
+    </div>
+  </section>
+</main>
+<script src="js/data.js?v=20261204"></script>
+<script src="js/i18n.js?v=20261204"></script>
+<script src="js/layout.js?v=20261204"></script>
+<script src="js/main.js?v=20261204"></script>
+</body>
+</html>

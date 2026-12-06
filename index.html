@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Outerra Travel | Small-group journeys from Bangkok</title>
+  <meta name="description" content="Outerra Travel is a Bangkok tour operator running small-group journeys to Italy, Spain, Romania, Oman, Georgia–Armenia, India, Greece–Albania, Jordan and Tajikistan, led by Thai tour leaders.">
+  <meta name="theme-color" content="#2A3140">
+  <link rel="icon" type="image/png" href="assets/logo/mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/petra-1600.jpg">
+  <link rel="stylesheet" href="css/styles.css?v=20261204">
+</head>
+<body data-page="home" data-title="title.home">
+<main id="main" tabindex="-1">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-frame">
+      <img class="hero-img hero-img-petra" src="assets/img/petra-1600.jpg" srcset="assets/img/petra-800.jpg 800w, assets/img/petra-1600.jpg 1600w" sizes="100vw" alt="" width="1600" height="2400" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow eyebrow-light" data-i18n="hero.eyebrow">Small-group journeys from Bangkok</p>
+        <h1 id="heroTitle" class="hero-title" data-i18n-html="hero.title">Go beyond the <em>ordinary</em> edges of the map</h1>
+        <p class="hero-sub" data-i18n="hero.sub">Mountain trails, ancient cities and desert camps, led by a Thai tour leader from the day you leave until the day you land home.</p>
+
+        <form class="trip-search" id="tripSearch" role="search" aria-label="Find a departure">
+          <div class="ts-field">
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            <label for="tsDest" data-i18n="search.dest">Destination</label>
+            <select id="tsDest"></select>
+          </div>
+          <div class="ts-field">
+            <svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>
+            <label for="tsMonth" data-i18n="search.month">Month (2027)</label>
+            <select id="tsMonth"></select>
+          </div>
+          <div class="ts-field">
+            <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>
+            <label for="tsGuests" data-i18n="search.guests">Travellers</label>
+            <select id="tsGuests"></select>
+          </div>
+          <button class="btn btn-gold ts-submit" type="submit">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <span data-i18n="search.submit">Find dates</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Stats: the first three numbers are PLACEHOLDERS; destination count comes from your trips -->
+    <ul class="stats" aria-label="Outerra in numbers">
+      <li class="stat"><span class="stat-num">1,200+</span><span class="stat-label" data-i18n="stats.travellers">Happy travellers</span></li>
+      <li class="stat"><span class="stat-num">08</span><span class="stat-label" data-i18n="stats.years">Years leading tours</span></li>
+      <li class="stat"><span class="stat-num js-trip-count">09</span><span class="stat-label" data-i18n="stats.dest">Destinations in 2027</span></li>
+      <li class="stat"><span class="stat-num">4.9</span><span class="stat-label" data-i18n="stats.rating">Average rating</span></li>
+    </ul>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" aria-labelledby="howTitle">
+    <div class="container how">
+      <figure class="how-media">
+        <img src="assets/img/stock/how-hiker.jpg" alt="A traveller with a yellow backpack walking into a green mountain valley" width="1000" height="1250" loading="lazy">
+        <figcaption class="how-caption">
+          <span class="how-caption-icon"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span>
+          <span data-i18n="how.caption">Every trip is led by an Outerra tour leader who speaks Thai and English.</span>
+        </figcaption>
+      </figure>
+      <div class="how-body">
+        <p class="eyebrow" data-i18n="how.eyebrow">How it works</p>
+        <h2 id="howTitle" class="section-title" data-i18n-html="how.title">From first message to <em>take-off</em></h2>
+        <ol class="steps">
+          <li class="step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span>
+            <div><h3 data-i18n="how.s1t">Pick a journey and date</h3><p data-i18n="how.s1d"></p></div></li>
+          <li class="step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+            <div><h3 data-i18n="how.s2t">Talk to us</h3><p data-i18n="how.s2d"></p></div></li>
+          <li class="step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span>
+            <div><h3 data-i18n="how.s3t">Secure your seat</h3><p data-i18n="how.s3d"></p></div></li>
+          <li class="step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></span>
+            <div><h3 data-i18n="how.s4t">Fly with your tour leader</h3><p data-i18n="how.s4d"></p></div></li>
+        </ol>
+        <a class="btn btn-dark how-cta" href="calendar.html"><span data-i18n="how.cta">See all 2027 trips</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="js/data.js?v=20261204"></script>
+<script src="js/i18n.js?v=20261204"></script>
+<script src="js/layout.js?v=20261204"></script>
+<script src="js/main.js?v=20261204"></script>
+</body>
+</html>

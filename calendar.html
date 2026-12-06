@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 Departure calendar | Outerra Travel</title>
+  <meta name="description" content="Every Outerra Travel departure in 2027, with dates, prices and seats left.">
+  <meta name="theme-color" content="#2A3140">
+  <link rel="icon" type="image/png" href="assets/logo/mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/oman-1600.jpg">
+  <link rel="stylesheet" href="css/styles.css?v=20261204">
+</head>
+<body data-page="calendar" data-title="title.calendar">
+<main id="main" tabindex="-1">
+  <section class="page-hero" aria-labelledby="pageTitle">
+    <div class="page-hero-frame">
+      <img class="hero-img" src="assets/img/oman-1600.jpg" alt="" width="1800" height="1200" fetchpriority="high" style="object-position:center 45%">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <p class="eyebrow eyebrow-light" data-i18n="cal.eyebrow">Departure calendar</p>
+        <h1 id="pageTitle" class="page-title" data-i18n-html="cal.title">Every trip in <em>2027</em></h1>
+        <p class="page-lede" data-i18n="cal.lede">Pick a month to see its departures. Seat counts are updated weekly. Message us to check the latest.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-after-hero section-tint">
+    <div class="container">
+      <div class="cal-filters">
+        <div class="field">
+          <label for="calDest" data-i18n="cal.filterDest">Destination</label>
+          <select id="calDest"></select>
+        </div>
+        <div class="field">
+          <label for="calStyle" data-i18n="cal.filterStyle">Travel style</label>
+          <select id="calStyle"></select>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" id="calReset" data-i18n="cal.reset">Clear filters</button>
+      </div>
+      <p class="loading js-loading" role="status"><span class="spinner spinner-dark" aria-hidden="true"></span><span data-i18n="loading">Loading 2027 trips…</span></p>
+      <div class="cal-months" id="calMonths" role="group" aria-label="Choose a month"></div>
+      <p class="cal-summary" id="calSummary" aria-live="polite"></p>
+      <ul class="cal-list" id="calList"></ul>
+    </div>
+  </section>
+</main>
+<script src="js/data.js?v=20261204"></script>
+<script src="js/i18n.js?v=20261204"></script>
+<script src="js/layout.js?v=20261204"></script>
+<script src="js/main.js?v=20261204"></script>
+</body>
+</html>
