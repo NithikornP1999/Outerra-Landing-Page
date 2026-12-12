@@ -795,3 +795,109 @@ html[lang="th"] .site-footer h2 { letter-spacing: .02em; font-size: 13.5px; }
   .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* =========================================================================
+   v2026-12: travel club, open groups, prices, TBC, program extras
+   ========================================================================= */
+
+/* Prices: regular crossed out, 8+ note */
+.price-was { color: var(--ink-muted); font-size: .78em; font-weight: 400; text-decoration-thickness: 1px; margin-right: 4px; }
+.price-now { white-space: nowrap; }
+.price-note + .price-note { margin-top: 2px; }
+
+/* TBC destination cards */
+.pkg-media { position: relative; }
+.pkg-tbc .pkg-media img { filter: grayscale(.55) brightness(.92); }
+.tbc-badge {
+  position: absolute; top: 14px; left: 14px; padding: 4px 12px;
+  background: rgba(22, 26, 35, .82); color: var(--gold-300);
+  font-size: 11px; font-weight: 600; letter-spacing: .24em;
+}
+.pkg-tbc .pkg-price { color: var(--ink-muted); }
+
+/* Program page extras */
+.pg-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s-6); }
+.pg-flights { display: grid; gap: 12px; margin-top: var(--s-6); }
+.pg-flights li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; color: var(--ink); }
+.pg-flights .icon { color: var(--gold-500); margin-top: 3px; }
+.pg-flights small { display: block; color: var(--ink-muted); font-size: 13.5px; margin-top: 2px; }
+.pg-why-wrap { max-width: 440px; }
+.pg-why-title { font-size: 11.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 8px; }
+html[lang="th"] .pg-why-title { letter-spacing: .02em; font-size: 13.5px; }
+.pg-special .section-title em { color: var(--gold-300); }
+.pg-special .section-lede { max-width: 62ch; margin-top: var(--s-4); }
+.special-list { display: grid; gap: 8px; margin-top: var(--s-5); }
+.special-list li { padding-left: 22px; position: relative; color: var(--on-dark); }
+.special-list li::before { content: ""; position: absolute; left: 0; top: .8em; width: 10px; height: 1px; background: var(--gold-300); }
+.price-regular { color: var(--on-dark-muted); font-size: 14px; margin-top: 6px; }
+.price-regular s { text-decoration-thickness: 1px; }
+.price-group8 { color: var(--on-dark); font-size: 15px; margin: -4px 0 12px; }
+.price-group8 strong { font-family: var(--font-serif); font-size: 22px; font-weight: 500; color: var(--gold-300); }
+.price-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.link-arrow-light { color: var(--on-dark); }
+.js-pdf[hidden] { display: none !important; }
+
+/* Home: the club */
+.club { position: relative; overflow: hidden; }
+.club::before {
+  content: ""; position: absolute; left: -160px; bottom: -220px; width: 520px; height: 520px; border-radius: 50%;
+  border: 1px solid rgba(220, 197, 154, .14); pointer-events: none;
+}
+.club-grid { display: grid; gap: var(--s-7); align-items: center; position: relative; }
+@media (min-width: 1024px) { .club-grid { grid-template-columns: 5fr 6fr; gap: var(--s-9); } }
+.club-eyebrow { letter-spacing: .32em; }
+.club-eyebrow::before { display: none; }
+.club-title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.05; color: #fff; }
+.club-title em { display: block; font-style: normal; color: var(--gold-300); }
+html[lang="th"] .club-title { font-family: "Noto Serif Thai", serif; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.35; }
+.club-lede { margin-top: var(--s-5); color: var(--on-dark-muted); font-weight: 300; max-width: 46ch; }
+.pillars { display: grid; gap: var(--s-6); }
+.pillar { position: relative; padding-left: 0; }
+.pillar-tag {
+  display: inline-block; padding: 5px 16px; border-radius: 99px; margin-bottom: 12px;
+  font-size: 13px; font-weight: 600; letter-spacing: .02em;
+}
+.tag-gold { background: #E3B75A; color: #241B08; }
+.tag-rust { background: #B5502A; color: #fff; }
+.tag-teal { background: #1F5D58; color: #fff; border: 1px solid rgba(255, 255, 255, .25); }
+.pillar h3 { font-family: var(--font-serif); font-size: 26px; font-weight: 500; color: #fff; margin-bottom: 6px; }
+html[lang="th"] .pillar h3 { font-family: "Noto Serif Thai", serif; font-size: 19px; }
+.pillar p { color: var(--on-dark-muted); font-size: 15px; font-weight: 300; max-width: 60ch; }
+.pillar p strong { color: var(--on-dark); font-weight: 600; }
+html[lang="th"] .pillar p { font-weight: 400; }
+
+/* Home: Outerra vs a typical tour */
+.vs { display: grid; gap: var(--s-6); align-items: start; }
+@media (min-width: 1024px) { .vs { grid-template-columns: 4fr 7fr; gap: var(--s-9); } }
+.vs-head .section-title { margin-bottom: var(--s-4); }
+.vs-table-wrap { overflow-x: auto; }
+.vs-table { width: 100%; min-width: 520px; font-size: 15px; }
+.vs-table th, .vs-table td { text-align: left; padding: 18px 16px 18px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.vs-table thead th { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-muted); border-bottom-color: var(--line-strong); }
+.vs-table thead th:nth-child(2) { color: var(--accent-ink); }
+.vs-table tbody th { font-family: var(--font-serif); font-size: 20px; font-weight: 500; width: 26%; }
+html[lang="th"] .vs-table tbody th { font-family: "Noto Serif Thai", serif; font-size: 16px; }
+.vs-table tbody td:nth-child(2) { color: var(--ink); font-weight: 500; }
+.vs-table tbody td:nth-child(3) { color: var(--ink-muted); }
+
+/* Home: open groups */
+.hp-grid { display: grid; gap: var(--s-6); }
+@media (min-width: 768px) { .hp-grid { grid-template-columns: repeat(3, 1fr); } }
+.hp-card a { display: flex; flex-direction: column; height: 100%; text-decoration: none; background: var(--surface); border: 1px solid var(--line); transition: border-color var(--dur); }
+.hp-card a:hover { border-color: var(--gold-500); }
+.hp-media { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
+.hp-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1400ms var(--ease); }
+.hp-card a:hover .hp-media img { transform: scale(1.03); }
+.hp-body { display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 18px; flex: 1; }
+.hp-name { font-family: var(--font-serif); font-size: 32px; line-height: 1.1; }
+html[lang="th"] .hp-name { font-family: "Noto Serif Thai", serif; font-size: 24px; line-height: 1.4; }
+.hp-dates { display: grid; gap: 2px; font-size: 14.5px; }
+.hp-dates li.is-full { color: #9A9EA7; text-decoration: line-through; text-decoration-thickness: 1px; }
+.hp-full { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--danger); text-decoration: none; display: inline-block; }
+.hp-price { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--font-serif); font-size: 24px; }
+.hp-price small { font-family: var(--font-sans); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-muted); }
+html[lang="th"] .hp-price small { letter-spacing: 0; font-size: 12.5px; }
+
+/* Standard (lining) numerals everywhere, incl. the serif display face */
+body { font-variant-numeric: lining-nums; }
+.hp-full { margin-left: 6px; }

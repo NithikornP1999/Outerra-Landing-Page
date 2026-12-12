@@ -186,8 +186,20 @@
     for (var i = 1; i <= 8; i++) out += option(i, i === 1 ? t("guests.one") : t("guests.many", { n: i }), String(i) === String(selected));
     return out + option("9+", t("guests.more"), selected === "9+");
   }
+  /* Trips with announced details (not TBC) */
+  function openTrips() { return TRIPS.filter(function (tr) { return !tr.tbc; }); }
   function destOptions(selected) {
-    return TRIPS.map(function (tr) { return option(tr.id, L(tr.country), selected === tr.id); }).join("");
+    return openTrips().map(function (tr) { return option(tr.id, L(tr.country), selected === tr.id); }).join("");
+  }
+  /* Price block: regular price crossed out, main price, 8+ price */
+  function priceHtml(trip, amount) {
+    var main = amount || trip.price;
+    return (trip.priceRegular && trip.priceRegular > main ? '<s class="price-was" aria-label="' + esc(t("pkg.regular") + " " + price(trip.priceRegular)) + '">' + price(trip.priceRegular) + "</s> " : "") +
+      '<span class="price-now">' + price(main) + "</span>";
+  }
+  function priceExtraHtml(trip) {
+    return (trip.priceGroup8 ? '<span class="price-note">' + esc(t("pkg.group8", { p: price(trip.priceGroup8) })) + "</span>" : "") +
+      (trip.flightsIncluded === false ? '<span class="price-note">' + esc(t("pkg.exFlights")) + "</span>" : "");
   }
 
   /* ---------- HOME ---------- */
@@ -201,6 +213,25 @@
     var mv = $("#tsMonth").value; $("#tsMonth").innerHTML = months; if (mv) $("#tsMonth").value = mv;
     $("#tsGuests").innerHTML = guestOptions(g);
     $$(".js-trip-count").forEach(function (el) { el.textContent = String(TRIPS.length).padStart(2, "0"); });
+    // Open programs on the home page
+    var hp = $("#homePrograms");
+    if (hp) {
+      hp.innerHTML = openTrips().map(function (trip) {
+        var deps = DEPARTURES.filter(function (d) { return d.trip === trip; });
+        var dates = deps.map(function (d) {
+          return '<li class="' + (d.seats === 0 ? "is-full" : "") + '">' + esc(dayMonth(d.start) + " – " + dayMonth(d.end)) +
+            (d.seats === 0 ? ' <span class="hp-full">' + esc(t("cal.full")) + "</span>" : "") + "</li>";
+        }).join("");
+        return '<li class="hp-card reveal"><a href="' + esc(trip.page || "calendar.html?dest=" + trip.id) + '">' +
+          '<span class="hp-media"><img src="' + esc(trip.img) + '" alt="" loading="lazy" width="800" height="600"></span>' +
+          '<span class="hp-body"><span class="pkg-meta">' + esc(t("pkg.days", { d: trip.days, n: trip.nights })) + "</span>" +
+          '<span class="hp-name">' + esc(L(trip.country)) + "</span>" +
+          '<ul class="hp-dates">' + dates + "</ul>" +
+          '<span class="hp-price"><small>' + esc(t("pkg.from")) + "</small> " + priceHtml(trip) + "</span>" +
+          '<span class="link-arrow">' + esc(t("pkg.program")) + '<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>' +
+        "</a></li>";
+      }).join("");
+    }
   }
 
   /* ---------- DESTINATIONS ---------- */
@@ -209,6 +240,25 @@
     if (!grid) return;
     var today = new Date();
     grid.innerHTML = TRIPS.map(function (trip) {
+      if (trip.tbc) {
+        // Not announced yet: everything shows TBC
+        return (
+          '<article class="pkg-card pkg-tbc reveal">' +
+            '<div class="pkg-media"><img src="' + esc(trip.img) + '" alt="" loading="lazy" width="800" height="600"><span class="tbc-badge">TBC</span></div>' +
+            '<div class="pkg-body">' +
+              '<p class="pkg-meta">' + esc(t("pkg.tbcMeta")) + "</p>" +
+              '<h2 class="pkg-name">' + esc(L(trip.country)) + "</h2>" +
+              '<p class="pkg-blurb">' + esc(t("pkg.tbcText")) + "</p>" +
+              '<dl class="pkg-facts">' +
+                "<div><dt>" + esc(t("pkg.next")) + "</dt><dd>TBC</dd></div>" +
+                "<div><dt>" + esc(t("pkg.from")) + '</dt><dd class="pkg-price">TBC</dd></div>' +
+              "</dl>" +
+              '<div class="pkg-actions"><a class="link-arrow" href="contact.html?trip=' + encodeURIComponent(trip.id + "|") + '">' + esc(t("pkg.tbcAsk")) +
+                '<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>' +
+            "</div>" +
+          "</article>"
+        );
+      }
       var deps = DEPARTURES.filter(function (d) { return d.trip === trip; });
       var next = deps.filter(function (d) { return d.start >= today && d.seats !== 0; })[0];
       var tags = trip.styles.slice(0, 3).map(function (id) { var s = styleById(id); return s ? "<li>" + esc(L(s)) + "</li>" : ""; }).join("");
@@ -228,12 +278,12 @@
             '<dl class="pkg-facts">' +
               "<div><dt>" + esc(t("pkg.next")) + "</dt><dd>" + (next ? esc(dayMonth(next.start)) : esc(t("pkg.none"))) +
                 (deps.length ? ' <span class="pkg-deps">· ' + esc(deps.length === 1 ? t("pkg.count1") : t("pkg.count", { n: deps.length })) + "</span>" : "") + "</dd></div>" +
-              "<div><dt>" + esc(t("pkg.from")) + '</dt><dd class="pkg-price">' + price(trip.price) +
-                (trip.flightsIncluded === false ? '<span class="price-note">' + esc(t("pkg.exFlights")) + "</span>" : "") + "</dd></div>" +
+              "<div><dt>" + esc(t("pkg.from")) + '</dt><dd class="pkg-price">' + priceHtml(trip) + priceExtraHtml(trip) + "</dd></div>" +
             "</dl>" +
             '<div class="pkg-actions">' +
               (trip.page ? '<a class="btn btn-dark btn-sm" href="' + esc(trip.page) + '">' + esc(t("pkg.program")) + "</a>" : "") +
               '<a class="link-arrow" href="' + datesUrl + '">' + esc(t("pkg.dates")) + '<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>' +
+              (trip.pdf ? '<a class="link-arrow" href="' + esc(trip.pdf) + '" target="_blank" rel="noopener">PDF<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>' : "") +
             "</div>" +
           "</div>" +
         "</article>"
@@ -352,8 +402,7 @@
         "</div>" +
         '<div class="dep-side">' +
           '<span class="status ' + st.cls + '">' + esc(st.text) + "</span>" +
-          '<span class="dep-price"><small>' + esc(t("pkg.from")) + "</small> " + price(d.price) +
-            (trip.flightsIncluded === false ? '<span class="price-note">' + esc(t("pkg.exFlights")) + "</span>" : "") + "</span>" +
+          '<span class="dep-price"><small>' + esc(t("pkg.from")) + "</small> " + priceHtml(trip, d.price) + priceExtraHtml(trip) + "</span>" +
           '<a class="btn ' + (d.seats === 0 ? "btn-ghost" : "btn-dark") + ' btn-sm" href="' + inquire + '">' +
             esc(d.seats === 0 ? t("cal.waitlist") : t("cal.inquire")) + "</a>" +
         "</div>" +
@@ -361,15 +410,17 @@
     );
   }
 
-  /* ---------- PROGRAM PAGE (e.g. oman.html) ---------- */
+  /* ---------- PROGRAM PAGES (oman.html, jordan.html, saudi-arabia.html) ----------
+     Content comes from js/programs/<id>.js; dates and prices from js/data.js. */
   function renderProgram() {
     var root = $("#program");
     if (!root) return;
     var P = (window.OUTERRA_PROGRAMS || {})[root.getAttribute("data-program")];
     if (!P) return;
     var trip = TRIPS.filter(function (x) { return x.id === P.tripId; })[0];
-    var li = function (arr) { return arr.map(function (x) { return "<li>" + esc(L(x)) + "</li>"; }).join(""); };
+    var li = function (arr) { return (arr || []).map(function (x) { return "<li>" + esc(L(x)) + "</li>"; }).join(""); };
     var set = function (sel, html) { var el = $(sel); if (el) el.innerHTML = html; };
+    var H = P.headings || {};
 
     // Hero
     set("#pgKicker", esc(L(P.kicker)));
@@ -379,22 +430,48 @@
       set("#pgFacts",
         "<li>" + esc(t("pkg.days", { d: trip.days, n: trip.nights })) + "</li>" +
         "<li>" + esc(t("pg.fromPrice", { p: price(trip.price) })) + "</li>" +
-        "<li>" + esc(t("pg.smallGroup")) + "</li>" +
-        "<li>" + esc(t("pg.thaiGuide")) + "</li>");
+        "<li>" + esc(t("pg.smallGroup")) + "</li>" + li(P.facts));
     }
+    $$(".js-pdf").forEach(function (a) {
+      if (trip && trip.pdf) { a.href = trip.pdf; a.hidden = false; } else { a.hidden = true; }
+    });
 
     // Departures
     var deps = trip ? DEPARTURES.filter(function (d) { return d.trip === trip; }) : [];
+    set("#depsTitle", L(H.deps) || esc(t("pg.depsEyebrow")));   // own strings, may hold <em>
+    set("#pgDepsLede", esc(L(H.depsLede)));
     set("#pgDeps", deps.map(function (d) { return depRow(d, false); }).join(""));
     set("#pgPrivate", esc(L(P.privateNote)));
-    set("#pgFlight", esc(L(P.flight)));
+    set("#pgFlights", (P.flights || []).map(function (f) {
+      return '<li><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg><span>' + esc(L(f.airline)) +
+        (f.times ? '<small>' + esc(L(f.times)) + "</small>" : "") + "</span></li>";
+    }).join(""));
+    var firstOpen = deps.filter(function (d) { return d.seats !== 0; })[0] || deps[0];
+    $$(".js-inquire").forEach(function (a) {
+      a.href = "contact.html?trip=" + encodeURIComponent(P.tripId + "|" + (firstOpen ? firstOpen.iso : ""));
+    });
+
+    // Special (e.g. F1)
+    var sp = $("#pgSpecial");
+    if (sp) {
+      sp.hidden = !P.special;
+      if (P.special) {
+        set("#pgSpecialEyebrow", esc(L(P.special.eyebrow)));
+        set("#specialTitle", L(P.special.title));
+        set("#pgSpecialText", esc(L(P.special.text)));
+        set("#pgSpecialList", li(P.special.items));
+      }
+    }
 
     // Why & highlights
+    set("#pgWhyTitle", esc(L(P.whyTitle)));
     set("#pgWhy", li(P.why));
     set("#pgHighlights", P.highlights.map(function (h) {
       return '<li class="hl reveal"><figure><img src="' + esc(h.img) + '" alt="' + esc(L(h.name)) + '" loading="lazy" width="900" height="600"></figure>' +
         "<h3>" + esc(L(h.name)) + "</h3><p>" + esc(L(h.text)) + "</p></li>";
     }).join(""));
+    var act = $("#pgActivitiesWrap");
+    if (act) act.hidden = !(P.activities && P.activities.length);
     set("#pgActivities", li(P.activities));
     set("#pgActivitiesNote", esc(L(P.activitiesNote)));
 
@@ -402,13 +479,15 @@
     var stops = P.route;
     var path = stops.map(function (s, i) { return (i ? "L" : "M") + s.x + " " + s.y; }).join(" ");
     var dots = stops.filter(function (s) { return s.code !== "E"; }).map(function (s) {
+      var label = s.code === "S" ? s.name + " · " + t("pg.startEnd") : s.name;
+      var anchorEnd = s.side ? s.side === "left" : s.x > 62;   // label to the left of the dot (set side: "left" or "right" in the program file)
       return '<g class="rt-stop"><circle cx="' + s.x + '" cy="' + s.y + '" r="2.4"/><text x="' + s.x + '" y="' + (s.y + 0.9) + '">' + esc(s.code) + "</text>" +
-        '<text class="rt-label" x="' + (s.x + 3.6) + '" y="' + (s.y + 0.9) + '">' + esc(s.code === "S" ? s.name + " · start / end" : s.name) + "</text></g>";
+        '<text class="rt-label" x="' + (anchorEnd ? s.x - 3.6 : s.x + 3.6) + '" y="' + (s.y + 0.9) + '"' + (anchorEnd ? ' text-anchor="end"' : "") + ">" + esc(label) + "</text></g>";
     }).join("");
-    set("#pgMap",
-      '<svg viewBox="0 0 100 80" role="img" aria-label="' + esc(t("pg.mapLabel")) + '">' +
-        '<text class="rt-sea" x="66" y="12">GULF OF OMAN</text><text class="rt-sea" x="76" y="78">ARABIAN SEA</text>' +
-        '<path class="rt-line" d="' + path + '"/>' + dots + "</svg>");
+    var seas = (P.seas || []).map(function (m) { return '<text class="rt-sea" x="' + m.x + '" y="' + m.y + '">' + esc(m.text) + "</text>"; }).join("");
+    set("#routeTitle", L(H.route) || esc(t("pg.routeEyebrow")));
+    set("#pgMap", '<svg viewBox="0 0 100 80" role="img" aria-label="' + esc(t("pg.mapLabel", { r: stops.map(function (s) { return s.name; }).join(", ") })) + '">' +
+      seas + '<path class="rt-line" d="' + path + '"/>' + dots + "</svg>");
     set("#pgStops", stops.map(function (s) {
       return '<li><span class="rt-code">' + esc(s.code) + "</span><div><h3>" + esc(s.name) + "</h3>" +
         (s.drive ? '<p class="rt-drive">' + esc(t("pg.drive", { h: L(s.drive) })) + "</p>" : "") +
@@ -430,7 +509,12 @@
     }).join(""));
 
     // Price
-    if (trip) set("#pgPrice", price(trip.price));
+    if (trip) {
+      set("#pgPriceRegular", trip.priceRegular ? esc(t("pkg.regular")) + " <s>" + price(trip.priceRegular) + "</s>" : "");
+      set("#pgPriceLabel", esc(t("pg.priceMin", { n: trip.minGroup || 4 })));
+      set("#pgPrice", price(trip.price));
+      set("#pgPriceGroup8", trip.priceGroup8 ? esc(t("pg.price8")) + " <strong>" + price(trip.priceGroup8) + "</strong>" : "");
+    }
     set("#pgPriceNote", esc(L(P.priceNote)));
     set("#pgIncluded", li(P.included));
     set("#pgExcluded", li(P.excluded));
@@ -445,9 +529,8 @@
     set("#pgPacking", li(P.packing));
     set("#pgKnow", li(P.goodToKnow));
 
-    // Hero image (only set once)
-    var hero = $("#pgHeroImg");
-    if (hero && !hero.getAttribute("src")) hero.setAttribute("src", P.heroImg);
+    // CTA
+    set("#ctaTitle", L(H.cta) || esc(t("cta.inquire")));
   }
 
   function setFilters(patch) {
@@ -484,7 +567,7 @@
     TRIPS.forEach(function (trip) {
       var deps = DEPARTURES.filter(function (d) { return d.trip === trip; });
       html += '<optgroup label="' + esc(L(trip.name)) + '">';
-      if (!deps.length) html += option(trip.id + "|", L(trip.country) + " · " + t("pkg.none"));
+      if (!deps.length) html += option(trip.id + "|", L(trip.country) + " · " + (trip.tbc ? "TBC" : t("pkg.none")));
       deps.forEach(function (d) {
         html += option(trip.id + "|" + d.iso, L(trip.country) + (d.group ? " · " + t("cal.group", { g: d.group }) : "") + " · " + dayMonth(d.start) + " – " + dayMonth(d.end) + (d.seats === 0 ? " (" + t("cal.full") + ")" : ""));
       });
