@@ -64,12 +64,15 @@
     '<a class="skip-link" href="#main" data-i18n="skip"></a>' +
     '<header class="site-header" id="top">' +
       '<div class="header-inner">' +
+        '<div class="header-left">' +
+          '<button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileNav">' +
+            '<svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="menu-label" data-i18n="nav.menu"></span>' +
+          "</button>" +
+          '<a class="header-phone js-phone" href="#"></a>' +
+        "</div>" +
         '<a href="index.html" class="brand" data-i18n-aria="aria.brand">' +
-          '<img class="brand-mark brand-light" src="assets/logo/mark-white.png" alt="" width="886" height="254">' +
-          '<img class="brand-mark brand-dark" src="assets/logo/mark.png" alt="" width="886" height="254">' +
-          '<span class="brand-text"><span class="brand-name">OUTERRA</span><span class="brand-sub">TRAVELS</span></span>' +
+          '<span class="brand-lockup"><img class="brand-mark brand-light" src="assets/logo/mark-white.png" alt="" width="886" height="254"><img class="brand-mark brand-dark" src="assets/logo/mark.png" alt="" width="886" height="254"><span class="brand-name">Outerra</span><span class="brand-sub">Travels</span></span>' +
         "</a>" +
-        '<nav class="main-nav" aria-label="Main"><ul>' + navLinks() + "</ul></nav>" +
         '<div class="header-actions">' +
           '<button class="lang-toggle" type="button" id="langToggle" data-i18n-aria="aria.lang">' +
             '<svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="lang-code" id="langCode">EN</span>' +
@@ -78,9 +81,6 @@
             '<svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.line"></span></a>' +
           '<a class="btn btn-light btn-sm header-cta js-no-line" href="contact.html">' +
             '<svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="cta.inquire"></span></a>' +
-          '<button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileNav">' +
-            '<svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="sr-only" data-i18n="nav.menu"></span>' +
-          "</button>" +
         "</div>" +
       "</div>" +
       '<div class="mobile-nav" id="mobileNav" hidden>' +
@@ -94,7 +94,7 @@
     '<footer class="site-footer">' +
       '<div class="container footer-grid">' +
         '<div class="footer-brand">' +
-          '<p class="footer-logo"><img src="assets/logo/mark-white.png" alt="" width="886" height="254" loading="lazy"><span class="brand-text"><span class="brand-name">OUTERRA</span><span class="brand-sub">TRAVELS</span></span></p>' +
+          '<p class="footer-logo"><span class="brand-lockup"><img src="assets/logo/mark-white.png" alt="" width="886" height="254" loading="lazy"><span class="brand-name">Outerra</span><span class="brand-sub">Travels</span></span></p>' +
           '<p data-i18n="footer.tag"></p>' +
         "</div>" +
         '<nav aria-label="Explore"><h2 data-i18n="footer.explore"></h2><ul>' +

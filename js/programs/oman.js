@@ -2,6 +2,7 @@
    OUTERRA TRAVEL — OMAN PROGRAM 2027 (program page content)
    Source: [Final] Outerra_Oman.pdf. Dates and prices live in js/data.js.
    Every text is { en, th }. Edit freely; keep the structure.
+   Each day can have photos: ["assets/img/...jpg"] (up to 3) and video: "<YouTube id>".
    ========================================================================= */
 window.OUTERRA_PROGRAMS = window.OUTERRA_PROGRAMS || {};
 
@@ -78,19 +79,19 @@ window.OUTERRA_PROGRAMS.oman = {
   routeTotal: { en: "About 1,200 km in total", th: "ระยะทางทั้งหมดตลอดทริป 1,200 กิโลเมตร" },
 
   days: [
-    { day: 1, place: { en: "Muscat", th: "มัสกัต" },
+    { day: 1, photos: ["assets/img/oman-800.jpg", "assets/img/stock/oman-mosque.jpg"], place: { en: "Muscat", th: "มัสกัต" },
       items: [
         { time: "", en: "Airport pick-up, then lunch.", th: "รับรถจากสนามบิน และพาไปรับประทานอาหารกลางวัน" },
         { time: { en: "Afternoon", th: "บ่าย–เย็น" }, en: "The Mutrah quarter: Mutrah Fort, the city's old defence; Mutrah Souq, the oldest market on the Arabian Peninsula; and a walk along the Mutrah Corniche.", th: "ชมย่าน Mutrah: Mutrah Fort ป้อมปราการป้องกันเมือง, Mutrah Souq ตลาดที่เก่าแก่ที่สุดในคาบสมุทรอาหรับ และ Mutrah Corniche ทางเดินเลียบริมชายฝั่งทะเล" }
       ],
       stay: { en: "4-star hotel in Muscat or similar", th: "โรงแรมระดับ 4 ดาวในกรุงมัสกัต หรือเทียบเท่า" } },
-    { day: 2, place: { en: "Muscat – Bimmah – Tiwi", th: "มัสกัต – บิมมาห์ – ตีวี" },
+    { day: 2, photos: ["assets/img/stock/oman-mosque.jpg", "assets/img/stock/oman-bimmah.jpg"], place: { en: "Muscat – Bimmah – Tiwi", th: "มัสกัต – บิมมาห์ – ตีวี" },
       items: [
         { time: { en: "Morning", th: "เช้า" }, en: "Sultan Qaboos Grand Mosque, the largest mosque in Oman, with one of the world's largest chandeliers.", th: "Sultan Qaboos Grand Mosque มัสยิดที่ใหญ่ที่สุดในประเทศโอมาน และ Chandelier โคมไฟที่ใหญ่ที่สุดในโลก" },
         { time: { en: "Afternoon", th: "บ่าย" }, en: "One hour to Bimmah Sinkhole, a huge limestone sinkhole of turquoise water. Swim, or let the little fish give you a spa.", th: "เดินทาง 1 ชม. ไปยัง Bimmah Sinkhole หลุมยุบหินปูนขนาดใหญ่ที่มีน้ำสีฟ้าเทอร์ควอยซ์ สามารถลงไปเล่นน้ำ แช่สปาปลาได้" }
       ],
       stay: { en: "Tiwi, an oasis town", th: "เมืองตีวี (Tiwi) เมืองแห่งโอเอซิสในโอมาน" } },
-    { day: 3, place: { en: "Wadi Shab – Sur – Wahiba Sands", th: "วาดิ ชาบ – ซูร์ – ทะเลทรายวาฮิบา" },
+    { day: 3, photos: ["assets/img/stock/oman-wadishab.jpg", "assets/img/stock/oman-wahiba.jpg"], place: { en: "Wadi Shab – Sur – Wahiba Sands", th: "วาดิ ชาบ – ซูร์ – ทะเลทรายวาฮิบา" },
       items: [
         { time: "08:00", en: "Leave for Wadi Shab.", th: "ออกจากที่พักไป Wadi Shab" },
         { time: "12:30", en: "Check out and lunch.", th: "เช็คเอาท์ออกจากโรงแรม และรับประทานอาหารกลางวัน" },
@@ -99,7 +100,7 @@ window.OUTERRA_PROGRAMS.oman = {
         { time: "17:00", en: "Check in to the camp in the Wahiba Sands. Dinner at the camp is included.", th: "เช็คอินเข้าที่พักแคมป์กลางทะเลทรายวาฮิบา พร้อมอาหารเย็นที่แคมป์" }
       ],
       stay: { en: "Desert camp, Wahiba Sands", th: "แคมป์กลางทะเลทรายวาฮิบา" } },
-    { day: 4, place: { en: "Wahiba Sands – Nizwa", th: "ทะเลทรายวาฮิบา – นิซวา" },
+    { day: 4, photos: ["assets/img/stock/oman-wahiba.jpg", "assets/img/stock/oman-nizwa.jpg"], place: { en: "Wahiba Sands – Nizwa", th: "ทะเลทรายวาฮิบา – นิซวา" },
       items: [
         { time: "08:00", en: "Breakfast at the camp.", th: "รับประทานอาหารเช้าที่แคมป์" },
         { time: "09:00", en: "Desert activities: a camel ride, then dune bashing in a 4WD and sandboarding.", th: "เริ่มกิจกรรมกลางทะเลทราย: ขี่อูฐ พร้อมถ่ายรูปกับอูฐ และดูนแบช (Dune Bashing) ขับรถลุยทะเลทรายพร้อม Sandboarding" },
@@ -109,7 +110,7 @@ window.OUTERRA_PROGRAMS.oman = {
         { time: "18:30", en: "Dinner.", th: "รับประทานอาหารเย็น" }
       ],
       stay: { en: "4-star hotel in Nizwa or similar", th: "โรงแรม 4 ดาวในเมือง Nizwa หรือเทียบเท่า" } },
-    { day: 5, place: { en: "Nizwa – Jebel Shams", th: "นิซวา – เจเบล ชามส์" },
+    { day: 5, photos: ["assets/img/stock/oman-nizwa.jpg", "assets/img/stock/oman-jebelshams.jpg"], place: { en: "Nizwa – Jebel Shams", th: "นิซวา – เจเบล ชามส์" },
       items: [
         { time: "09:00", en: "Nizwa Fort, built in the 17th century to keep the peace between tribes.", th: "เที่ยว Nizwa Fort ป้อมปราการสมัยศตวรรษที่ 17 เพื่อป้องกันความขัดแย้งระหว่างชนเผ่า" },
         { time: "12:00", en: "Lunch in Nizwa.", th: "แวะพักรับประทานอาหารกลางวันที่เมือง Nizwa" },
@@ -118,7 +119,7 @@ window.OUTERRA_PROGRAMS.oman = {
         { time: "18:00", en: "Dinner at the mountain hotel.", th: "รับประทานอาหารเย็น และพักที่โรงแรมบนเทือกเขา" }
       ],
       stay: { en: "Mountain hotel, Jebel Shams", th: "โรงแรมบนเทือกเขา Jebel Shams" } },
-    { day: 6, place: { en: "Jebel Shams – Misfat Al Abriyeen – Bahla", th: "เจเบล ชามส์ – มิสฟัต อัล อาบรียีน – บาห์ลา" },
+    { day: 6, photos: ["assets/img/stock/oman-jebelshams.jpg"], place: { en: "Jebel Shams – Misfat Al Abriyeen – Bahla", th: "เจเบล ชามส์ – มิสฟัต อัล อาบรียีน – บาห์ลา" },
       items: [
         { time: "08:00", en: "Breakfast.", th: "รับประทานอาหารเช้า" },
         { time: "09:00", en: "The Balcony Walk to the Jebel Shams canyon viewpoint: 6–7 km return, about 4 hours. If you want to keep walking, we prepare a packed lunch. If not, we go to lunch and then Old Al Hamra, a mud-brick village with an old museum inside.", th: "เริ่มเดินเทรล Balcony Walk ไปจุดชมวิว Canyon Jebel Shams ระยะทางไปกลับ 6–7 กิโลเมตร ใช้เวลาประมาณ 4 ชั่วโมง หากต้องการเดินต่อ พาไปเตรียมอาหารเที่ยงเพื่อนำไปกินระหว่างทาง หากไม่ต้องการเดินต่อ จะพาไปรับประทานอาหารกลางวัน และเปลี่ยนเส้นทางไปที่ Old Al Hamra ชุมชนเก่าแก่บ้านอิฐโคลนที่มีพิพิธภัณฑ์เก่าแก่ภายใน" },
@@ -126,7 +127,7 @@ window.OUTERRA_PROGRAMS.oman = {
         { time: "17:00", en: "Dinner.", th: "รับประทานอาหารเย็น" }
       ],
       stay: { en: "Hotel in Bahla or nearby", th: "โรงแรมที่ Bahla หรือบริเวณใกล้เคียง" } },
-    { day: 7, place: { en: "Jabreen – Muscat", th: "จาบรีน – มัสกัต" },
+    { day: 7, photos: ["assets/img/stock/oman-nizwa.jpg", "assets/img/stock/oman-mosque.jpg"], place: { en: "Jabreen – Muscat", th: "จาบรีน – มัสกัต" },
       items: [
         { time: "09:00", en: "Jabreen Castle, one of Oman's finest centres of Islamic learning.", th: "แวะชมปราสาทจาบรีน (Jabreen Castle) ศูนย์กลางการศึกษาอิสลามที่สมบูรณ์ที่สุดแห่งหนึ่งในประเทศโอมาน" },
         { time: "11:30", en: "Back to Muscat, with lunch on the way.", th: "เดินทางกลับไปยัง Muscat และรับประทานอาหารกลางวันระหว่างทาง" },
@@ -136,7 +137,7 @@ window.OUTERRA_PROGRAMS.oman = {
         { time: "19:00", en: "Dinner.", th: "รับประทานอาหารเย็น" }
       ],
       stay: { en: "Hotel in Muscat", th: "โรงแรมในกรุงมัสกัต" } },
-    { day: 8, place: { en: "Muscat – Bangkok", th: "มัสกัต – กรุงเทพฯ" },
+    { day: 8, photos: ["assets/img/stock/oman-mosque.jpg"], place: { en: "Muscat – Bangkok", th: "มัสกัต – กรุงเทพฯ" },
       items: [
         { time: "09:00", en: "Royal Opera House Muscat, the first opera house on the Arabian Peninsula.", th: "แวะ Royal Opera House Muscat โรงอุปรากรแห่งแรกในคาบสมุทรอาหรับ" },
         { time: "12:00", en: "Lunch in Muscat.", th: "รับประทานอาหารกลางวันที่มัสกัต" },

@@ -1159,3 +1159,105 @@ html[lang="th"] .tp-route .rt-stops h4 { font-family: var(--font-th-head); font-
 .tp-prog > * { min-width: 0; }
 .book-card { grid-template-columns: minmax(0, 1fr); }
 .book-card .btn { white-space: normal; text-align: center; line-height: 1.3; padding-top: 10px; padding-bottom: 10px; }
+
+/* =========================================================================
+   Remote Lands blend (2026-12): centred header with stacked logo, menu
+   button on the left, tracked uppercase headings with a short rule,
+   pill buttons, centred hero. Overrides the rules above.
+   ========================================================================= */
+:root { --header-h: 88px; }
+.header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--s-3); }
+.main-nav { display: none !important; }
+.header-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.menu-toggle, .is-scrolled .menu-toggle, .menu-open .menu-toggle { width: auto; padding: 0 12px 0 8px; gap: 10px; border-color: transparent; display: inline-flex; }
+.menu-toggle .icon { width: 22px; height: 22px; }
+.menu-label { font-family: "Montserrat", var(--font-th-head), sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
+html[lang="th"] .menu-label { letter-spacing: .04em; font-size: 13px; font-family: var(--font-th-head); }
+.header-phone { display: none; color: #fff; text-decoration: none; font-size: 12.5px; font-weight: 600; letter-spacing: .12em; padding-left: 18px; border-left: 1px solid rgba(255, 255, 255, .35); white-space: nowrap; }
+.is-scrolled .header-phone, .menu-open .header-phone { color: var(--ink); border-color: var(--line-strong); }
+@media (min-width: 1024px) { .header-phone { display: inline-block; } }
+.header-actions { justify-self: end; }
+.header-cta { border-radius: 999px; padding: 0 20px; letter-spacing: .18em; font-size: 11px; text-transform: uppercase; }
+html[lang="th"] .header-cta { letter-spacing: .02em; font-size: 13px; }
+@media (max-width: 1499px) and (min-width: 1100px) { .header-cta span { display: inline; } .header-cta { padding: 0 20px; } }
+
+/* stacked logo lockup: mountain line, "Outerra", "Travels" */
+.brand { justify-self: center; gap: 0; min-height: 0; }
+.brand-lockup { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; color: #fff; }
+.brand-lockup .brand-mark { width: 62px; height: auto; margin-bottom: 1px; }
+.brand-lockup .brand-name { font-family: "Montserrat", sans-serif; font-weight: 400; font-size: 23px; letter-spacing: .06em; color: inherit; }
+.brand-lockup .brand-sub { font-family: "Montserrat", sans-serif; font-weight: 500; font-size: 8.5px; letter-spacing: .5em; margin: 5px 0 0 .5em; color: inherit; opacity: 1; }
+.is-scrolled .brand-lockup, .menu-open .brand-lockup { color: var(--cyan-900); }
+.is-scrolled .brand-lockup .brand-name, .is-scrolled .brand-lockup .brand-sub,
+.menu-open .brand-lockup .brand-name, .menu-open .brand-lockup .brand-sub { color: var(--cyan-900); }
+@media (max-width: 480px) {
+  .menu-label { display: none; }
+  .brand-lockup .brand-mark { width: 50px; }
+  .brand-lockup .brand-name { font-size: 19px; }
+  .brand-lockup .brand-sub { font-size: 7.5px; }
+}
+.footer-logo { display: block; }
+.footer-logo .brand-lockup { align-items: flex-start; }
+.footer-logo .brand-lockup img { width: 96px; height: auto; margin: 0 0 4px; }
+.footer-logo .brand-name { font-size: 30px; font-weight: 400; letter-spacing: .06em; color: #fff; }
+.footer-logo .brand-sub { font-size: 10px; letter-spacing: .5em; margin-left: .3em; color: #fff; }
+
+/* menu panel: a full-width drop-down at every size */
+.mobile-nav { box-shadow: 0 18px 30px -24px rgba(0, 0, 0, .35); }
+@media (min-width: 900px) {
+  .mobile-nav { padding: 28px var(--gutter) 40px; }
+  .mobile-nav ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; max-width: var(--container); margin: 0 auto var(--s-5); }
+  .mobile-nav .btn { display: flex; width: max-content; margin: 0 auto; }
+}
+.mobile-nav a:not(.btn) { font-family: "Montserrat", sans-serif; font-weight: 300; font-size: 17px; letter-spacing: .14em; text-transform: uppercase; }
+html[lang="th"] .mobile-nav a:not(.btn) { letter-spacing: .02em; font-weight: 400; }
+
+/* headings: light, tracked capitals with a short rule underneath */
+html[lang="en"] .section-title, html[lang="en"] .page-title, html[lang="en"] .hero-title, html[lang="en"] .club-title {
+  text-transform: uppercase; font-weight: 300; letter-spacing: .07em; line-height: 1.2;
+}
+html[lang="en"] .section-title { font-size: clamp(26px, 2.8vw, 38px); }
+html[lang="en"] .section-title em, html[lang="en"] .hero-title em, html[lang="en"] .page-title em, html[lang="en"] .club-title em { font-weight: 400; }
+html[lang="th"] .section-title { font-weight: 500; }
+.section-title::after { content: ""; display: block; width: 64px; height: 1px; margin-top: 22px; background: var(--turq); }
+.section-dark .section-title::after, .club .section-title::after, .tp-cta .section-title::after, .tp-special .section-title::after { background: var(--turq-light); }
+.eyebrow { font-size: 11px; letter-spacing: .3em; }
+.tp-qa .section-title::after { margin-bottom: 4px; }
+:is(.vs-head, .section-head.is-center, .text-center, .tp-cta, .how-head) .section-title::after { margin-left: auto; margin-right: auto; }
+
+/* centred hero, like a magazine cover */
+.hero-frame { align-items: center; justify-content: center; text-align: center; }
+.hero-content { margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+html[lang="en"] .hero-title { font-size: clamp(38px, 6vw, 84px); letter-spacing: .08em; }
+.hero-content > .eyebrow {
+  order: 2; margin: 18px 0 0; padding: 9px 18px; background: rgba(77, 0, 17, .82); color: #fff;
+  letter-spacing: .26em; font-size: 11px;
+}
+.hero-content > .hero-title { order: 1; }
+.hero-content > .hero-sub { order: 3; margin-left: auto; margin-right: auto; margin-top: 22px; }
+.hero-content > .trip-search { order: 4; text-align: left; }
+
+/* pill buttons with tracked capitals */
+.btn { border-radius: 999px; }
+html[lang="en"] .btn { text-transform: uppercase; letter-spacing: .16em; font-size: 12px; }
+html[lang="en"] .btn-sm { font-size: 11px; }
+
+/* Itinerary: photos / video at the top of each day */
+.day-gallery { display: grid; gap: 10px; margin: 0 0 26px; border-radius: 14px; overflow: hidden; }
+.day-gallery.n2 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.day-gallery.n3 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; }
+.day-gallery.n3 figure:first-child { grid-row: span 2; }
+.day-gallery figure { margin: 0; overflow: hidden; background: var(--cyan-950); }
+.day-gallery img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 1.2s var(--ease); }
+.day-gallery.n2 img, .day-gallery.n3 img { aspect-ratio: auto; min-height: 260px; }
+.day-gallery figure:hover img { transform: scale(1.04); }
+@media (max-width: 560px) {
+  .day-gallery.n2, .day-gallery.n3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; }
+  .day-gallery.n2 figure:first-child, .day-gallery.n3 figure:first-child { grid-column: 1 / -1; grid-row: auto; }
+  .day-gallery.n2 img, .day-gallery.n3 img { min-height: 0; aspect-ratio: 16 / 10; }
+}
+.day-video { position: relative; aspect-ratio: 16 / 9; margin: 0 0 14px; border-radius: 14px; overflow: hidden; background: #000; }
+.day-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+html[lang="en"] .hero-title { font-size: clamp(36px, 5.2vw, 72px); }
+html[lang="en"] .pg-title { text-transform: uppercase; font-weight: 300; letter-spacing: .08em; }
+@media (max-width: 560px) { .day-gallery.n2 figure:first-child { grid-column: auto; } .day-gallery.n2 img { aspect-ratio: 1 / 1; } }

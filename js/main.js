@@ -510,6 +510,21 @@
         "<p>" + esc(L(s.text)) + "</p></div></li>";
     }).join("");
 
+    // Photos (and an optional YouTube video) at the top of each day.
+    // In js/programs/<id>.js: photos: ["assets/img/..jpg", ...], video: "YouTube video id"
+    function dayMedia(d, place) {
+      var ph = d.photos || [], html = "";
+      if (d.video) {
+        html += '<div class="day-video"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(d.video) + '?rel=0" title="' + esc(place) + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+      }
+      if (ph.length) {
+        html += '<div class="day-gallery n' + Math.min(ph.length, 3) + '">' + ph.slice(0, 3).map(function (src, k) {
+          return '<figure><img src="' + esc(src) + '" alt="' + (k ? "" : esc(place)) + '" loading="lazy" width="1200" height="800"></figure>';
+        }).join("") + "</div>";
+      }
+      return html;
+    }
+
     // Itinerary tabs: overview + days
     var tabs = [{ id: "ov", small: t("pg.overviewSmall"), label: t("pg.overview") }].concat(P.days.map(function (d) {
       return { id: "d" + d.day, small: t("pg.day", { n: d.day }), label: L(d.place), day: d };
@@ -537,7 +552,8 @@
       if (!tb.day) body = overview;
       else {
         var d = tb.day;
-        body = '<p class="tp-panel-kicker">' + esc(t("pg.day", { n: d.day })) + "</p>" +
+        body = dayMedia(d, L(d.place)) +
+          '<p class="tp-panel-kicker">' + esc(t("pg.day", { n: d.day })) + "</p>" +
           '<h3 class="tp-panel-title">' + esc(L(d.place)) + "</h3>" +
           '<ol class="day-items">' + d.items.map(function (it) {
             var time = it.time ? (typeof it.time === "string" ? it.time : L(it.time)) : "";
@@ -731,7 +747,6 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") { setMenu(false); menuBtn.focus(); }
   });
-  window.matchMedia("(min-width: 1100px)").addEventListener("change", function (mq) { if (mq.matches) setMenu(false); });
 
   /* scroll reveal */
   var io = ("IntersectionObserver" in window && !reduceMotion) ? new IntersectionObserver(function (entries) {

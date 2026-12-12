@@ -2,6 +2,7 @@
    OUTERRA TRAVEL — JORDAN PROGRAM 2027 (program page content)
    Source: [Final] Outerra_Jordan.pdf. Dates and prices live in js/data.js.
    Every text is { en, th }. Edit freely; keep the structure.
+   Each day can have photos: ["assets/img/...jpg"] (up to 3) and video: "<YouTube id>".
    ========================================================================= */
 window.OUTERRA_PROGRAMS = window.OUTERRA_PROGRAMS || {};
 
@@ -75,20 +76,20 @@ window.OUTERRA_PROGRAMS.jordan = {
   routeTotal: { en: "7 stops across Jordan, north to south", th: "7 จุดหมาย ตลอดเส้นทางทั่วจอร์แดน" },
 
   days: [
-    { day: 1, place: { en: "Arrival in Amman", th: "เดินทางถึงอัมมาน" },
+    { day: 1, photos: ["assets/img/stock/jordan-amman.jpg"], place: { en: "Arrival in Amman", th: "เดินทางถึงอัมมาน" },
       items: [
         { time: "16:30", en: "Pick-up at the airport.", th: "รับรถจากสนามบิน" },
         { time: "17:15", en: "Check in to the hotel and dinner.", th: "เช็คอินเข้าที่พัก และรับประทานอาหารเย็น" }
       ],
       stay: { en: "Amman", th: "อัมมาน" } },
-    { day: 2, place: { en: "Amman – Mount Nebo – Dead Sea", th: "อัมมาน – เทือกเขาเนโบ – เดดซี" },
+    { day: 2, photos: ["assets/img/stock/jordan-deadsea.jpg"], place: { en: "Amman – Mount Nebo – Dead Sea", th: "อัมมาน – เทือกเขาเนโบ – เดดซี" },
       items: [
         { time: { en: "Morning", th: "เช้า" }, en: "Amman Citadel, inhabited since the Iron Age, and the Umayyad Palace from the early Islamic period.", th: "ป้อมปราการอัมมาน (Amman Citadel) ที่มีมาตั้งแต่สมัยยุคเหล็ก และพระราชวังอุมายยัด (Umayyad Palace) สถาปัตยกรรมอาคารโบราณในยุคอิสลามตอนต้น" },
         { time: { en: "Afternoon", th: "บ่าย" }, en: "30–45 minutes to Mount Nebo, where Moses is said to have died before reaching Jerusalem. Then about an hour to the Dead Sea.", th: "เดินทางต่อไปยัง Mount Nebo ใช้เวลาประมาณ 30–45 นาที สถานที่โมเสสเสียชีวิตระหว่างเดินทางกลับไปยังเมืองเยรูซาเลม จากนั้นเดินทางต่อไปยัง Dead Sea ใช้เวลาประมาณ 1 ชั่วโมง" },
         { time: { en: "Evening", th: "เย็น" }, en: "Check in, float in the Dead Sea at sunset and try a Dead Sea mud wrap.", th: "เช็คอินเข้าที่พัก แช่ทะเลสาบเดดซีชมพระอาทิตย์ตก และพอกโคลนจากทะเลสาบเดดซี" }
       ],
       stay: { en: "Dead Sea", th: "เดดซี" } },
-    { day: 3, place: { en: "Al Karak – King's Highway – Wadi Rum", th: "เครัค – ทางหลวงแห่งกษัตริย์ – วาดิรัม" },
+    { day: 3, photos: ["assets/img/stock/jordan-wadirum.jpg", "assets/img/stock/jordan-camel.jpg"], place: { en: "Al Karak – King's Highway – Wadi Rum", th: "เครัค – ทางหลวงแห่งกษัตริย์ – วาดิรัม" },
       items: [
         { time: "10:00", en: "Check out.", th: "เช็คเอาท์และออกจากที่พัก" },
         { time: "12:00", en: "Lunch, then Kerak Castle, a large Crusader-era fortress, and St. George Greek Orthodox Church, home of the oldest mosaic map.", th: "แวะรับประทานอาหารกลางวัน เที่ยว Kerak Castle ป้อมปราการยุคกลางขนาดใหญ่ในสมัยสงครามครูเสด และ St. George Greek Orthodox Church โบสถ์คริสต์นิกายออร์ธอดอกซ์ ที่ประดิษฐานแผนที่โมเสกที่เก่าแก่ที่สุด" },
@@ -97,7 +98,7 @@ window.OUTERRA_PROGRAMS.jordan = {
         { time: "18:00", en: "Explore Wadi Rum and watch the stars at night.", th: "สำรวจ Wadi Rum ชมดาวตอนกลางคืน" }
       ],
       stay: { en: "Wadi Rum", th: "วาดิรัม" } },
-    { day: 4, place: { en: "Wadi Rum – Petra", th: "วาดิรัม – เพตรา" },
+    { day: 4, photos: ["assets/img/stock/jordan-camel.jpg", "assets/img/petra-800.jpg"], place: { en: "Wadi Rum – Petra", th: "วาดิรัม – เพตรา" },
       items: [
         { time: "08:30", en: "4WD desert tour: the Nabataean Temple, film locations of Star Wars, Dune and The Martian, the Red Sand Dune and Lawrence's Spring with its ancient inscriptions, and a camel ride.", th: "เริ่มทัวร์ทะเลทราย 4WD ทะเลทรายวาดิรัม ชม Nabataean Temple ศาสนสถานดั้งเดิมของชาวนาบาเทียน ชมสถานที่ถ่ายทำภาพยนตร์ Hollywood อย่าง Star Wars, Dune และ The Martian ชม Red Sand Dune และ Lawrence's Spring ภาพขีดเขียนสมัยโบราณ และขี่อูฐ Wadi Rum" },
         { time: "12:00", en: "Lunch.", th: "รับประทานอาหารเที่ยง" },
@@ -108,7 +109,7 @@ window.OUTERRA_PROGRAMS.jordan = {
         { time: "20:30", en: "Optional: Petra by Night.", th: "(Optional) Petra Night" }
       ],
       stay: { en: "Petra", th: "เพตรา" } },
-    { day: 5, place: { en: "Petra – Ma'in Hot Springs – Amman", th: "เพตรา – น้ำพุร้อนมาอิน – อัมมาน" },
+    { day: 5, photos: ["assets/img/petra-800.jpg"], place: { en: "Petra – Ma'in Hot Springs – Amman", th: "เพตรา – น้ำพุร้อนมาอิน – อัมมาน" },
       items: [
         { time: "07:00", en: "Little Petra.", th: "เริ่มเที่ยวและถ่ายรูป Little Petra" },
         { time: "07:30", en: "Back Road car to the start of the walk.", th: "นั่งรถ Back Road Car ส่งไปยังจุดเดินแรก" },
@@ -123,14 +124,14 @@ window.OUTERRA_PROGRAMS.jordan = {
         { time: "18:30", en: "Check in, Amman.", th: "เช็คอินที่พัก และนอนที่ Amman" }
       ],
       stay: { en: "Amman", th: "อัมมาน" } },
-    { day: 6, place: { en: "Jerash", th: "นครเจราช" },
+    { day: 6, photos: ["assets/img/stock/jordan-jerash.jpg"], place: { en: "Jerash", th: "นครเจราช" },
       items: [
         { time: "10:00", en: "Drive to Jerash.", th: "มุ่งหน้าสู่นครเจราช (Jerash)" },
         { time: "13:00", en: "The Archaeological Site of Jerash, one of the best-preserved Greco-Roman cities outside Europe: the Temple of Artemis, the South Decumanus and the Southern Theatre.", th: "เมืองโบราณแห่งนครเจราช Archaeological Site of Jerash เมืองโบราณยุคกรีก-โรมันที่ได้รับการอนุรักษ์ไว้อย่างสมบูรณ์ที่สุดแห่งหนึ่งนอกทวีปยุโรป: Temple of Artemis, South Decumanus และ Southern Theatre" },
         { time: "17:30", en: "Back to the hotel in Amman.", th: "กลับที่พัก Amman" }
       ],
       stay: { en: "Amman", th: "อัมมาน" } },
-    { day: 7, place: { en: "Departure", th: "เดินทางกลับ" },
+    { day: 7, photos: ["assets/img/stock/jordan-amman.jpg"], place: { en: "Departure", th: "เดินทางกลับ" },
       items: [
         { time: "12:00", en: "Lunch.", th: "รับประทานอาหารเที่ยง" },
         { time: "13:00", en: "Check in at Queen Alia International Airport for the flight home.", th: "เช็คอินที่สนามบิน เตรียมตัวกลับบ้าน" }
