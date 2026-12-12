@@ -4,109 +4,102 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jordan: Where Iconic Culture Meets Natural Diversity | Outerra Travel</title>
-  <meta name="description" content="Jordan with Outerra Travel: Petra, Wadi Rum, the Dead Sea, Jerash and Amman. Join groups 13–20 and 20–27 February 2027, from ฿69,900.">
-  <meta name="theme-color" content="#2A3140">
+  <meta name="description" content="Jordan with Outerra Travel: Petra, Wadi Rum, the Dead Sea, Jerash and Amman. Join groups 13–20 and 20–27 February 2027, from ฿67,900.">
+  <meta name="theme-color" content="#324B4B">
   <link rel="icon" type="image/png" href="assets/logo/mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito+Sans:wght@300;400;600;700&family=Prompt:wght@400;500;600&family=Noto+Sans+Thai+Looped:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/petra-1600.jpg">
-  <link rel="stylesheet" href="css/styles.css?v=20261212">
+  <link rel="stylesheet" href="css/styles.css?v=20261213">
 </head>
 <body data-page="jordan" data-title="title.jordan">
 <main id="main" tabindex="-1">
-<!-- Program page: all content comes from js/programs/jordan.js; dates and prices from js/data.js -->
+<!-- Program page: content from js/programs/jordan.js; dates and prices from js/data.js -->
 <div id="program" data-program="jordan">
 
-  <!-- HERO -->
-  <section class="pg-hero" aria-labelledby="pgTitle">
-    <img class="pg-hero-img" id="pgHeroImg" src="assets/img/petra-1600.jpg" alt="" width="1600" height="1200" fetchpriority="high" style="object-position:center 42%">
-    <div class="pg-hero-shade" aria-hidden="true"></div>
-    <div class="pg-hero-content">
-      <p class="eyebrow eyebrow-light" id="pgKicker"></p>
-      <h1 class="pg-title" id="pgTitle">Jordan</h1>
-      <p class="pg-tagline" id="pgTagline"></p>
-      <ul class="pg-facts" id="pgFacts"></ul>
-      <div class="pg-hero-actions">
-        <a class="btn btn-gold" href="#dates"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><span data-i18n="pg.seeDates">See 2027 dates</span></a>
-        <a class="btn btn-light js-pdf" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="pg.pdf">Download full program (PDF)</span></a>
+  <!-- HERO with booking card -->
+  <section class="tp-hero" aria-labelledby="pgTitle">
+    <img class="tp-hero-img" id="pgHeroImg" src="assets/img/petra-1600.jpg" alt="" width="1600" height="1200" fetchpriority="high" style="object-position:center 42%">
+    <div class="tp-hero-shade" aria-hidden="true"></div>
+    <div class="tp-hero-inner">
+      <div class="tp-hero-text">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="index.html" data-i18n="nav.home">Home</a><span aria-hidden="true">/</span>
+          <a href="destinations.html" data-i18n="nav.destinations">Destinations</a><span aria-hidden="true">/</span>
+          <span aria-current="page" id="pgCrumb">Jordan</span>
+        </nav>
+        <p class="tp-chip" id="pgKicker"></p>
+        <h1 class="pg-title tp-title" id="pgTitle">Jordan</h1>
+        <p class="pg-tagline" id="pgTagline"></p>
+        <ul class="tp-chips" id="pgFacts"></ul>
       </div>
+
+      <aside class="book-card" aria-labelledby="bookPriceLabel">
+        <p class="book-label" id="bookPriceLabel" data-i18n="pg.priceEyebrow">Package price</p>
+        <p class="book-price"><span id="bookRegular"></span> <strong id="bookPrice"></strong> <span class="book-per" data-i18n="pg.perPerson">/ person</span></p>
+        <p class="book-sub" id="bookGroup8"></p>
+        <dl class="book-facts" id="bookFacts"></dl>
+        <fieldset class="book-deps">
+          <legend data-i18n="pg.chooseDate">Choose a departure</legend>
+          <div id="bookDeps"></div>
+        </fieldset>
+        <a class="btn btn-gold btn-block js-inquire" href="contact.html"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="pg.askTrip">Ask about this trip</span></a>
+        <a class="btn btn-outline-light btn-block js-pdf" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="pg.pdf">Download full program (PDF)</span></a>
+        <p class="book-social">
+          <a class="js-ig" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg><span class="js-ig-handle">@outerra.travel</span></a>
+          <a class="js-line-only" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>LINE</a>
+        </p>
+      </aside>
     </div>
   </section>
 
-  <!-- DEPARTURES -->
-  <section class="section" id="dates" aria-labelledby="depsTitle">
-    <div class="container pg-split">
-      <div class="pg-split-head">
-        <p class="eyebrow" data-i18n="pg.depsEyebrow">Join groups 2027</p>
-        <h2 id="depsTitle" class="section-title"></h2>
-        <p class="section-lede" id="pgDepsLede"></p>
-        <ul class="pg-flights" id="pgFlights"></ul>
+  <!-- SPECIAL (only when the program has one, e.g. F1 in Saudi Arabia) -->
+  <section class="tp-special" id="pgSpecial" aria-labelledby="specialTitle" hidden>
+    <div class="container tp-special-inner">
+      <div>
+        <p class="eyebrow eyebrow-light" id="pgSpecialEyebrow"></p>
+        <h2 id="specialTitle" class="section-title"></h2>
       </div>
       <div>
-        <ul class="cal-list pg-deps" id="pgDeps"></ul>
-        <p class="pg-private" id="pgPrivate"></p>
+        <p id="pgSpecialText"></p>
+        <ul class="special-list" id="pgSpecialList"></ul>
       </div>
-    </div>
-  </section>
-
-  <!-- SPECIAL (shown only when the program has one, e.g. F1 in Saudi Arabia) -->
-  <section class="section section-dark pg-special" id="pgSpecial" aria-labelledby="specialTitle" hidden>
-    <div class="container pg-narrow">
-      <p class="eyebrow eyebrow-light" id="pgSpecialEyebrow"></p>
-      <h2 id="specialTitle" class="section-title"></h2>
-      <p class="section-lede" id="pgSpecialText"></p>
-      <ul class="special-list" id="pgSpecialList"></ul>
     </div>
   </section>
 
   <!-- HIGHLIGHTS -->
-  <section class="section section-tint" aria-labelledby="hlTitle">
+  <section class="section tp-section" aria-labelledby="hlTitle">
     <div class="container">
-      <div class="section-head">
+      <div class="tp-head">
         <div>
           <p class="eyebrow" data-i18n="pg.hlEyebrow">Highlights</p>
-          <h2 id="hlTitle" class="section-title" data-i18n-html="pg.hlTitle">Places <em>to remember</em></h2>
-        </div>
-        <div class="pg-why-wrap">
-          <p class="pg-why-title" id="pgWhyTitle"></p>
-          <ul class="pg-why" id="pgWhy"></ul>
+          <h2 id="hlTitle" class="section-title" data-i18n-html="pg.hlTitle2">Moments <em>waiting for you</em></h2>
         </div>
       </div>
-      <ul class="hl-grid" id="pgHighlights"></ul>
-      <div class="pg-activities" id="pgActivitiesWrap">
-        <h3 class="sub-title" data-i18n="pg.actTitle">Included activities</h3>
-        <ul id="pgActivities"></ul>
-        <p class="pg-small" id="pgActivitiesNote"></p>
+      <ul class="tp-hl" id="pgHighlights"></ul>
+    </div>
+  </section>
+
+  <!-- PROGRAM: day list + detail panel -->
+  <section class="section tp-section section-tint" id="itinerary" aria-labelledby="itinTitle">
+    <div class="container">
+      <div class="tp-head">
+        <div>
+          <p class="eyebrow" data-i18n="pg.itinEyebrow">Itinerary</p>
+          <h2 id="itinTitle" class="section-title" data-i18n-html="pg.itinTitle">Day by <em>day</em></h2>
+        </div>
+        <a class="link-arrow js-pdf" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="pg.pdfShort">Full program (PDF)</span></a>
+      </div>
+      <div class="tp-prog">
+        <div class="tp-tabs" role="tablist" aria-label="Itinerary" id="pgTabs"></div>
+        <div class="tp-panels" id="pgPanels"></div>
       </div>
     </div>
   </section>
 
-  <!-- ROUTE -->
-  <section class="section" aria-labelledby="routeTitle">
-    <div class="container pg-route">
-      <div>
-        <p class="eyebrow" data-i18n="pg.routeEyebrow">The route</p>
-        <h2 id="routeTitle" class="section-title"></h2>
-        <div class="rt-map" id="pgMap"></div>
-        <p class="pg-small" id="pgRouteTotal"></p>
-      </div>
-      <ol class="rt-stops" id="pgStops"></ol>
-    </div>
-  </section>
-
-  <!-- ITINERARY -->
-  <section class="section section-tint" id="itinerary" aria-labelledby="itinTitle">
-    <div class="container pg-narrow">
-      <p class="eyebrow" data-i18n="pg.itinEyebrow">Itinerary</p>
-      <h2 id="itinTitle" class="section-title" data-i18n-html="pg.itinTitle">Day by <em>day</em></h2>
-      <p class="section-lede" data-i18n="pg.itinLede">Timings are a guide. We adjust the plan to the weather and the group.</p>
-      <div class="days" id="pgDays"></div>
-    </div>
-  </section>
-
-  <!-- PRICE -->
-  <section class="section" id="price" aria-labelledby="priceTitle">
+  <!-- PRICE + WHAT'S INCLUDED -->
+  <section class="section tp-section" id="price" aria-labelledby="priceTitle">
     <div class="container pg-price">
       <div class="price-card">
         <p class="eyebrow" data-i18n="pg.priceEyebrow">Package price</p>
@@ -116,7 +109,6 @@
         <p class="price-sub" id="pgPriceNote"></p>
         <div class="price-actions">
           <a class="btn btn-dark js-inquire" href="contact.html" data-i18n="cta.inquire">Send inquiry</a>
-          <a class="link-arrow link-arrow-light js-pdf" href="#" target="_blank" rel="noopener"><span data-i18n="pg.pdfShort">Full program (PDF)</span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
         </div>
       </div>
       <div class="incl">
@@ -133,71 +125,79 @@
   </section>
 
   <!-- DIFFERENCE -->
-  <section class="section section-dark" aria-labelledby="diffTitle">
+  <section class="section section-dark tp-section" aria-labelledby="diffTitle">
     <div class="container pg-narrow">
       <p class="eyebrow eyebrow-light" data-i18n="pg.diffEyebrow">The Outerra way</p>
       <h2 id="diffTitle" class="section-title" data-i18n-html="pg.diffTitle">How we travel <em>differently</em></h2>
       <div class="diff-wrap">
         <table class="diff">
-          <thead><tr><th scope="col"><span class="sr-only" data-i18n="pg.diffTopic">Topic</span></th><th scope="col">Outerra Travel</th><th scope="col" data-i18n="pg.diffThem">A typical tour</th></tr></thead>
+          <thead><tr><th scope="col"><span class="sr-only" data-i18n="pg.diffTopic">Topic</span></th><th scope="col">Outerra</th><th scope="col" data-i18n="pg.diffThem">A typical tour</th></tr></thead>
           <tbody id="pgDiff"></tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- GOOD TO KNOW -->
-  <section class="section" aria-labelledby="knowTitle">
-    <div class="container">
-      <p class="eyebrow" data-i18n="pg.knowEyebrow">Before you go</p>
-      <h2 id="knowTitle" class="section-title" data-i18n-html="pg.knowTitle">Good to <em>know</em></h2>
-      <div class="know-grid">
-        <div><h3 class="sub-title" data-i18n="pg.suitsTitle">Who it suits</h3><ul class="dash-list" id="pgSuits"></ul></div>
-        <div><h3 class="sub-title" data-i18n="pg.packTitle">What to pack</h3><ul class="dash-list" id="pgPacking"></ul></div>
-        <div><h3 class="sub-title" data-i18n="pg.knowSub">Practical notes</h3><ul class="dash-list" id="pgKnow"></ul></div>
+  <!-- QUESTIONS: good to know + terms -->
+  <section class="section tp-section" aria-labelledby="qaTitle">
+    <div class="container faq-wrap">
+      <div class="faq-list tp-qa">
+        <h2 id="qaTitle" class="section-title" data-i18n-html="pg.qaTitle">Before you <em>book</em></h2>
+        <details open><summary><span data-i18n="pg.suitsTitle">Who it suits</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><ul class="dash-list" id="pgSuits"></ul></details>
+        <details><summary><span data-i18n="pg.packTitle">What to pack</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><ul class="dash-list" id="pgPacking"></ul></details>
+        <details><summary><span data-i18n="pg.knowSub">Practical notes</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><ul class="dash-list" id="pgKnow"></ul></details>
+        <details><summary><span data-i18n="pay.s2t">Deposit</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i18n="pay.s2d"></p></details>
+        <details><summary><span data-i18n="pay.s3t">Balance</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p data-i18n="pay.s3d"></p></details>
+        <details><summary><span data-i18n="pay.cancelTitle">Cancellation</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <ul class="dash-list"><li data-i18n="pay.c1"></li><li data-i18n="pay.c2"></li><li data-i18n="pay.c3"></li><li data-i18n="pay.c4"></li></ul></details>
       </div>
+      <aside class="faq-aside">
+        <a class="btn btn-dark btn-block js-inquire" href="contact.html"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="cta.inquire">Send inquiry</span></a>
+        <a class="btn btn-outline btn-block js-pdf" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="pg.pdfShort">Full program (PDF)</span></a>
+        <a class="link-arrow" href="payment.html"><span data-i18n="pg.termsMore">Full payment terms</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </aside>
     </div>
   </section>
 
-  <!-- TERMS -->
-  <section class="section section-tint" aria-labelledby="termsTitle">
-    <div class="container pg-narrow">
-      <p class="eyebrow" data-i18n="pg.termsEyebrow">Booking</p>
-      <h2 id="termsTitle" class="section-title" data-i18n-html="pg.termsTitle">Payment & <em>cancellation</em></h2>
-      <ol class="terms">
-        <li><h3 data-i18n="pay.s2t">Deposit</h3><p data-i18n="pay.s2d"></p></li>
-        <li><h3 data-i18n="pay.s3t">Balance</h3><p data-i18n="pay.s3d"></p></li>
-        <li><h3 data-i18n="pay.cancelTitle">Cancellation</h3>
-          <ul class="dash-list">
-            <li data-i18n="pay.c1"></li><li data-i18n="pay.c2"></li><li data-i18n="pay.c3"></li><li data-i18n="pay.c4"></li>
-          </ul>
-        </li>
-      </ol>
-      <a class="link-arrow" href="payment.html"><span data-i18n="pg.termsMore">Full payment terms</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <!-- OTHER TRIPS -->
+  <section class="section tp-section section-tint" aria-labelledby="moreTitle">
+    <div class="container">
+      <div class="tp-head">
+        <div>
+          <p class="eyebrow" data-i18n="pg.moreEyebrow">More trips</p>
+          <h2 id="moreTitle" class="section-title" data-i18n-html="pg.moreTitle">Other trips <em>you may like</em></h2>
+        </div>
+        <a class="link-arrow" href="destinations.html"><span data-i18n="hp.all">All destinations</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="hp-grid" id="pgMore"></ul>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="section pg-cta" aria-labelledby="ctaTitle">
-    <div class="container pg-narrow pg-cta-inner">
-      <h2 id="ctaTitle" class="section-title"></h2>
-      <p class="section-lede" data-i18n="pg.ctaText">Tell us which group you would like to join, or ask about a private trip on your own dates.</p>
-      <div class="pg-cta-actions">
-        <a class="btn btn-dark js-inquire" href="contact.html"><span data-i18n="cta.inquire">Send inquiry</span></a>
-        <a class="btn btn-outline js-pdf" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="pg.pdfShort">Full program (PDF)</span></a>
-        <a class="btn btn-outline js-ig" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg><span class="js-ig-handle">@outerra.travel</span></a>
-        <a class="btn btn-outline js-line-only" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.line">Chat on LINE</span></a>
-        <a class="btn btn-outline js-phone-btn js-phone" href="#"></a>
+  <!-- CTA BAND -->
+  <section class="tp-cta" aria-labelledby="ctaTitle">
+    <div class="container tp-cta-inner">
+      <div>
+        <p class="eyebrow eyebrow-light" data-i18n="pg.ctaEyebrow">Talk to Outerra</p>
+        <h2 id="ctaTitle" class="section-title"></h2>
+        <p class="tp-cta-text" data-i18n="pg.ctaText">Tell us which group you would like to join, or ask about a private trip on your own dates.</p>
+      </div>
+      <div class="tp-cta-side">
+        <p class="tp-cta-price"><span data-i18n="pkg.from">From</span> <strong id="ctaPrice"></strong> <span data-i18n="pg.perPerson">/ person</span></p>
+        <div class="tp-cta-actions">
+          <a class="btn btn-gold js-inquire" href="contact.html"><span data-i18n="cta.inquire">Send inquiry</span></a>
+          <a class="btn btn-outline-light js-pdf" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>PDF</span></a>
+          <a class="btn btn-outline-light js-phone" href="#"></a>
+        </div>
       </div>
     </div>
   </section>
 
 </div>
 </main>
-<script src="js/data.js?v=20261212"></script>
-<script src="js/i18n.js?v=20261212"></script>
-<script src="js/programs/jordan.js?v=20261212"></script>
-<script src="js/layout.js?v=20261212"></script>
-<script src="js/main.js?v=20261212"></script>
+<script src="js/data.js?v=20261213"></script>
+<script src="js/i18n.js?v=20261213"></script>
+<script src="js/programs/jordan.js?v=20261213"></script>
+<script src="js/layout.js?v=20261213"></script>
+<script src="js/main.js?v=20261213"></script>
 </body>
 </html>

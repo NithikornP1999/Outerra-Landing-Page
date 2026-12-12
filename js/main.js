@@ -216,21 +216,7 @@
     // Open programs on the home page
     var hp = $("#homePrograms");
     if (hp) {
-      hp.innerHTML = openTrips().map(function (trip) {
-        var deps = DEPARTURES.filter(function (d) { return d.trip === trip; });
-        var dates = deps.map(function (d) {
-          return '<li class="' + (d.seats === 0 ? "is-full" : "") + '">' + esc(dayMonth(d.start) + " – " + dayMonth(d.end)) +
-            (d.seats === 0 ? ' <span class="hp-full">' + esc(t("cal.full")) + "</span>" : "") + "</li>";
-        }).join("");
-        return '<li class="hp-card reveal"><a href="' + esc(trip.page || "calendar.html?dest=" + trip.id) + '">' +
-          '<span class="hp-media"><img src="' + esc(trip.img) + '" alt="" loading="lazy" width="800" height="600"></span>' +
-          '<span class="hp-body"><span class="pkg-meta">' + esc(t("pkg.days", { d: trip.days, n: trip.nights })) + "</span>" +
-          '<span class="hp-name">' + esc(L(trip.country)) + "</span>" +
-          '<ul class="hp-dates">' + dates + "</ul>" +
-          '<span class="hp-price"><small>' + esc(t("pkg.from")) + "</small> " + priceHtml(trip) + "</span>" +
-          '<span class="link-arrow">' + esc(t("pkg.program")) + '<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>' +
-        "</a></li>";
-      }).join("");
+      hp.innerHTML = openTrips().map(tripCardHtml).join("");
     }
   }
 
@@ -411,7 +397,24 @@
   }
 
   /* ---------- PROGRAM PAGES (oman.html, jordan.html, saudi-arabia.html) ----------
-     Content comes from js/programs/<id>.js; dates and prices from js/data.js. */
+     Content comes from js/programs/<id>.js; dates and prices from js/data.js.
+     Layout: hero with booking card, highlights, itinerary tabs (overview + one tab per day), price, comparison, Q&A, other trips. */
+  function tripCardHtml(trip) {
+    var deps = DEPARTURES.filter(function (d) { return d.trip === trip; });
+    var dates = deps.map(function (d) {
+      return '<li class="' + (d.seats === 0 ? "is-full" : "") + '">' + esc(dayMonth(d.start) + " – " + dayMonth(d.end)) +
+        (d.seats === 0 ? ' <span class="hp-full">' + esc(t("cal.full")) + "</span>" : "") + "</li>";
+    }).join("");
+    return '<li class="hp-card reveal"><a href="' + esc(trip.page || "calendar.html?dest=" + trip.id) + '">' +
+      '<span class="hp-media"><img src="' + esc(trip.img) + '" alt="" loading="lazy" width="800" height="600"></span>' +
+      '<span class="hp-body"><span class="pkg-meta">' + esc(t("pkg.days", { d: trip.days, n: trip.nights })) + "</span>" +
+      '<span class="hp-name">' + esc(L(trip.country)) + "</span>" +
+      '<ul class="hp-dates">' + dates + "</ul>" +
+      '<span class="hp-price"><small>' + esc(t("pkg.from")) + "</small> " + priceHtml(trip) + "</span>" +
+      '<span class="link-arrow">' + esc(t("pkg.program")) + '<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>' +
+    "</a></li>";
+  }
+
   function renderProgram() {
     var root = $("#program");
     if (!root) return;
@@ -421,35 +424,55 @@
     var li = function (arr) { return (arr || []).map(function (x) { return "<li>" + esc(L(x)) + "</li>"; }).join(""); };
     var set = function (sel, html) { var el = $(sel); if (el) el.innerHTML = html; };
     var H = P.headings || {};
+    var deps = trip ? DEPARTURES.filter(function (d) { return d.trip === trip; }) : [];
+    var range = function (d) { return dayMonth(d.start) + " – " + dayMonth(d.end); };
 
     // Hero
+    set("#pgCrumb", esc(trip ? L(trip.country) : L(P.title)));
     set("#pgKicker", esc(L(P.kicker)));
     set("#pgTitle", esc(L(P.title)));
     set("#pgTagline", esc(L(P.tagline)));
+    var chip = function (icon, text) { return '<li><svg class="icon" aria-hidden="true"><use href="#' + icon + '"/></svg>' + esc(text) + "</li>"; };
     if (trip) {
       set("#pgFacts",
-        "<li>" + esc(t("pkg.days", { d: trip.days, n: trip.nights })) + "</li>" +
-        "<li>" + esc(t("pg.fromPrice", { p: price(trip.price) })) + "</li>" +
-        "<li>" + esc(t("pg.smallGroup")) + "</li>" + li(P.facts));
+        chip("i-cal", deps.map(range).join(" · ")) +
+        chip("i-clock", t("pkg.days", { d: trip.days, n: trip.nights })) +
+        chip("i-users", t("pg.smallGroup")));
     }
     $$(".js-pdf").forEach(function (a) {
       if (trip && trip.pdf) { a.href = trip.pdf; a.hidden = false; } else { a.hidden = true; }
     });
 
-    // Departures
-    var deps = trip ? DEPARTURES.filter(function (d) { return d.trip === trip; }) : [];
-    set("#depsTitle", L(H.deps) || esc(t("pg.depsEyebrow")));   // own strings, may hold <em>
-    set("#pgDepsLede", esc(L(H.depsLede)));
-    set("#pgDeps", deps.map(function (d) { return depRow(d, false); }).join(""));
-    set("#pgPrivate", esc(L(P.privateNote)));
-    set("#pgFlights", (P.flights || []).map(function (f) {
-      return '<li><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg><span>' + esc(L(f.airline)) +
-        (f.times ? '<small>' + esc(L(f.times)) + "</small>" : "") + "</span></li>";
-    }).join(""));
+    // Booking card
+    var inquireFor = function (d) { return "contact.html?trip=" + encodeURIComponent(P.tripId + "|" + (d ? d.iso : "")); };
     var firstOpen = deps.filter(function (d) { return d.seats !== 0; })[0] || deps[0];
-    $$(".js-inquire").forEach(function (a) {
-      a.href = "contact.html?trip=" + encodeURIComponent(P.tripId + "|" + (firstOpen ? firstOpen.iso : ""));
-    });
+    var setInquire = function (d) { $$(".js-inquire").forEach(function (a) { a.href = inquireFor(d); }); };
+    setInquire(firstOpen);
+    if (trip) {
+      set("#bookRegular", trip.priceRegular ? "<s>" + price(trip.priceRegular) + "</s>" : "");
+      set("#bookPrice", price(trip.price));
+      set("#bookGroup8", (trip.priceGroup8 ? esc(t("pkg.group8", { p: price(trip.priceGroup8) })) + " · " : "") +
+        esc(t("pg.priceMin", { n: trip.minGroup || 4 })) + (trip.flightsIncluded === false ? " · " + esc(t("pkg.exFlights")) : ""));
+      var fact = function (icon, k, v) {
+        return '<div><dt><svg class="icon" aria-hidden="true"><use href="#' + icon + '"/></svg>' + esc(t(k)) + "</dt><dd>" + esc(v) + "</dd></div>";
+      };
+      set("#bookFacts",
+        fact("i-clock", "pg.factLength", t("pkg.days", { d: trip.days, n: trip.nights })) +
+        fact("i-users", "pg.factType", t("pg.factTypeVal")) +
+        ((P.flights && P.flights[0]) ? fact("i-plane", "pg.factFlight", L(P.flights[0].airline)) : ""));
+      set("#bookDeps", deps.map(function (d) {
+        var full = d.seats === 0;
+        return '<label class="book-dep' + (full ? " is-full" : "") + '">' +
+          '<input type="radio" name="bookDep" value="' + esc(d.iso) + '"' + (d === firstOpen ? " checked" : "") + ">" +
+          '<span class="book-dep-main">' + (d.group ? '<small>' + esc(t("cal.group", { g: d.group })) + "</small>" : "") + esc(range(d)) + "</span>" +
+          '<span class="book-dep-status">' + esc(full ? t("cal.full") : t("cal.open")) + "</span></label>";
+      }).join(""));
+      $$("#bookDeps input").forEach(function (r) {
+        r.addEventListener("change", function () {
+          setInquire(deps.filter(function (d) { return d.iso === r.value; })[0]);
+        });
+      });
+    }
 
     // Special (e.g. F1)
     var sp = $("#pgSpecial");
@@ -463,50 +486,97 @@
       }
     }
 
-    // Why & highlights
-    set("#pgWhyTitle", esc(L(P.whyTitle)));
-    set("#pgWhy", li(P.why));
+    // Highlights: photo cards with the name over the image
     set("#pgHighlights", P.highlights.map(function (h) {
-      return '<li class="hl reveal"><figure><img src="' + esc(h.img) + '" alt="' + esc(L(h.name)) + '" loading="lazy" width="900" height="600"></figure>' +
-        "<h3>" + esc(L(h.name)) + "</h3><p>" + esc(L(h.text)) + "</p></li>";
+      return '<li class="tp-hl-card reveal"><img src="' + esc(h.img) + '" alt="" loading="lazy" width="900" height="1200">' +
+        '<div class="tp-hl-body"><h3>' + esc(L(h.name)) + "</h3><p>" + esc(L(h.text)) + "</p></div></li>";
     }).join(""));
-    var act = $("#pgActivitiesWrap");
-    if (act) act.hidden = !(P.activities && P.activities.length);
-    set("#pgActivities", li(P.activities));
-    set("#pgActivitiesNote", esc(L(P.activitiesNote)));
 
-    // Route: map + stops
+    // Route map (used in the overview tab)
     var stops = P.route;
     var path = stops.map(function (s, i) { return (i ? "L" : "M") + s.x + " " + s.y; }).join(" ");
     var dots = stops.filter(function (s) { return s.code !== "E"; }).map(function (s) {
       var label = s.code === "S" ? s.name + " · " + t("pg.startEnd") : s.name;
-      var anchorEnd = s.side ? s.side === "left" : s.x > 62;   // label to the left of the dot (set side: "left" or "right" in the program file)
+      var anchorEnd = s.side ? s.side === "left" : s.x > 62;
       return '<g class="rt-stop"><circle cx="' + s.x + '" cy="' + s.y + '" r="2.4"/><text x="' + s.x + '" y="' + (s.y + 0.9) + '">' + esc(s.code) + "</text>" +
         '<text class="rt-label" x="' + (anchorEnd ? s.x - 3.6 : s.x + 3.6) + '" y="' + (s.y + 0.9) + '"' + (anchorEnd ? ' text-anchor="end"' : "") + ">" + esc(label) + "</text></g>";
     }).join("");
     var seas = (P.seas || []).map(function (m) { return '<text class="rt-sea" x="' + m.x + '" y="' + m.y + '">' + esc(m.text) + "</text>"; }).join("");
-    set("#routeTitle", L(H.route) || esc(t("pg.routeEyebrow")));
-    set("#pgMap", '<svg viewBox="0 0 100 80" role="img" aria-label="' + esc(t("pg.mapLabel", { r: stops.map(function (s) { return s.name; }).join(", ") })) + '">' +
-      seas + '<path class="rt-line" d="' + path + '"/>' + dots + "</svg>");
-    set("#pgStops", stops.map(function (s) {
-      return '<li><span class="rt-code">' + esc(s.code) + "</span><div><h3>" + esc(s.name) + "</h3>" +
+    var mapSvg = '<svg viewBox="0 0 100 80" role="img" aria-label="' + esc(t("pg.mapLabel", { r: stops.map(function (s) { return s.name; }).join(", ") })) + '">' +
+      seas + '<path class="rt-line" d="' + path + '"/>' + dots + "</svg>";
+    var stopsHtml = stops.map(function (s) {
+      return '<li><span class="rt-code">' + esc(s.code) + "</span><div><h4>" + esc(s.name) + "</h4>" +
         (s.drive ? '<p class="rt-drive">' + esc(t("pg.drive", { h: L(s.drive) })) + "</p>" : "") +
         "<p>" + esc(L(s.text)) + "</p></div></li>";
-    }).join(""));
-    set("#pgRouteTotal", esc(L(P.routeTotal)));
+    }).join("");
 
-    // Itinerary
-    set("#pgDays", P.days.map(function (d, i) {
-      return '<details class="day"' + (i === 0 ? " open" : "") + ">" +
-        '<summary><span class="day-num">' + esc(t("pg.day", { n: String(d.day).padStart(2, "0") })) + '</span><span class="day-place">' + esc(L(d.place)) + "</span>" +
-          '<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>' +
-        '<ol class="day-items">' + d.items.map(function (it) {
-          var time = it.time ? (typeof it.time === "string" ? it.time : L(it.time)) : "";
-          return '<li><span class="day-time">' + esc(time) + "</span><p>" + esc(it[state.lang] || it.en) + "</p></li>";
-        }).join("") + "</ol>" +
-        (d.stay ? '<p class="day-stay"><span>' + esc(t("pg.stay")) + "</span> " + esc(L(d.stay)) + "</p>" : "") +
-        "</details>";
+    // Itinerary tabs: overview + days
+    var tabs = [{ id: "ov", small: t("pg.overviewSmall"), label: t("pg.overview") }].concat(P.days.map(function (d) {
+      return { id: "d" + d.day, small: t("pg.day", { n: d.day }), label: L(d.place), day: d };
+    }));
+    set("#pgTabs", tabs.map(function (tb, i) {
+      return '<button type="button" role="tab" class="tp-tab" id="tab-' + tb.id + '" aria-controls="panel-' + tb.id + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' +
+        '<span class="tp-tab-num" aria-hidden="true">' + (tb.day ? tb.day.day : '<svg class="icon"><use href="#i-compass"/></svg>') + "</span>" +
+        '<span class="tp-tab-text"><small>' + esc(tb.small) + "</small>" + esc(tb.label) + "</span></button>";
     }).join(""));
+    var overview =
+      '<h3 class="tp-panel-title">' + esc(L(P.whyTitle) || t("pg.overview")) + "</h3>" +
+      '<ul class="tp-why">' + li(P.why) + "</ul>" +
+      ((P.flights || []).length ? '<h4 class="tp-sub">' + esc(t("pg.flightsTitle")) + '</h4><ul class="pg-flights">' + P.flights.map(function (f) {
+        return '<li><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg><span>' + esc(L(f.airline)) +
+          (f.times ? "<small>" + esc(L(f.times)) + "</small>" : "") + "</span></li>";
+      }).join("") + "</ul>" : "") +
+      (P.privateNote ? '<p class="pg-private">' + esc(L(P.privateNote)) + "</p>" : "") +
+      ((P.activities || []).length ? '<h4 class="tp-sub">' + esc(t("pg.actTitle")) + '</h4><ul class="tick-list">' + li(P.activities) + "</ul>" +
+        (P.activitiesNote ? '<p class="tp-note">' + esc(L(P.activitiesNote)) + "</p>" : "") : "") +
+      '<h4 class="tp-sub">' + (L(H.route) ? L(H.route).replace(/<[^>]+>/g, "") : esc(t("pg.routeEyebrow"))) + "</h4>" +
+      '<div class="tp-route"><div class="rt-map">' + mapSvg + '</div><ol class="rt-stops">' + stopsHtml + "</ol></div>" +
+      (P.routeTotal ? '<p class="tp-note">' + esc(L(P.routeTotal)) + "</p>" : "");
+    set("#pgPanels", tabs.map(function (tb, i) {
+      var body;
+      if (!tb.day) body = overview;
+      else {
+        var d = tb.day;
+        body = '<p class="tp-panel-kicker">' + esc(t("pg.day", { n: d.day })) + "</p>" +
+          '<h3 class="tp-panel-title">' + esc(L(d.place)) + "</h3>" +
+          '<ol class="day-items">' + d.items.map(function (it) {
+            var time = it.time ? (typeof it.time === "string" ? it.time : L(it.time)) : "";
+            return '<li><span class="day-time">' + esc(time) + "</span><p>" + esc(it[state.lang] || it.en) + "</p></li>";
+          }).join("") + "</ol>" +
+          (d.stay ? '<p class="day-stay"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg><span>' + esc(t("pg.stay")) + "</span> " + esc(L(d.stay)) + "</p>" : "") +
+          '<div class="tp-panel-nav">' +
+            '<button type="button" class="btn btn-outline btn-sm" data-go="' + (i - 1) + '">' + esc(t("pg.prevDay")) + "</button>" +
+            (i < tabs.length - 1 ? '<button type="button" class="btn btn-dark btn-sm" data-go="' + (i + 1) + '">' + esc(t("pg.nextDay")) + "</button>" : "") +
+          "</div>";
+      }
+      return '<div class="tp-panel" role="tabpanel" id="panel-' + tb.id + '" aria-labelledby="tab-' + tb.id + '"' + (i ? " hidden" : "") + ">" + body + "</div>";
+    }).join(""));
+    var tabEls = $$("#pgTabs .tp-tab"), panelEls = $$("#pgPanels .tp-panel");
+    var show = function (n, focus) {
+      n = Math.max(0, Math.min(tabEls.length - 1, n));
+      tabEls.forEach(function (b, j) { b.setAttribute("aria-selected", j === n); b.tabIndex = j === n ? 0 : -1; });
+      panelEls.forEach(function (p, j) { p.hidden = j !== n; });
+      if (focus) tabEls[n].focus();
+      return n;
+    };
+    tabEls.forEach(function (b, j) {
+      b.addEventListener("click", function () {
+        show(j);
+        if (window.matchMedia("(max-width: 860px)").matches) panelEls[j].scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      b.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); show(j + 1, true); }
+        if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); show(j - 1, true); }
+      });
+    });
+    $$("#pgPanels [data-go]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var n = show(+b.getAttribute("data-go"));
+        var top = $("#itinerary").getBoundingClientRect().top + window.scrollY - 70;
+        if (window.scrollY > top) window.scrollTo({ top: top, behavior: "smooth" });
+        tabEls[n].scrollIntoView({ block: "nearest", inline: "nearest" });
+      });
+    });
 
     // Price
     if (trip) {
@@ -514,6 +584,7 @@
       set("#pgPriceLabel", esc(t("pg.priceMin", { n: trip.minGroup || 4 })));
       set("#pgPrice", price(trip.price));
       set("#pgPriceGroup8", trip.priceGroup8 ? esc(t("pg.price8")) + " <strong>" + price(trip.priceGroup8) + "</strong>" : "");
+      set("#ctaPrice", price(trip.price));
     }
     set("#pgPriceNote", esc(L(P.priceNote)));
     set("#pgIncluded", li(P.included));
@@ -524,10 +595,13 @@
       return "<tr><th scope=\"row\">" + esc(L(r.topic)) + "</th><td>" + esc(L(r.us)) + "</td><td>" + esc(L(r.them)) + "</td></tr>";
     }).join(""));
 
-    // Good to know
+    // Before you book
     set("#pgSuits", li(P.suits));
     set("#pgPacking", li(P.packing));
     set("#pgKnow", li(P.goodToKnow));
+
+    // Other trips
+    set("#pgMore", openTrips().filter(function (x) { return x !== trip; }).map(tripCardHtml).join(""));
 
     // CTA
     set("#ctaTitle", L(H.cta) || esc(t("cta.inquire")));

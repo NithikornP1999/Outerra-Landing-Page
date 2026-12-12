@@ -53,7 +53,7 @@ window.OUTERRA = {
     {
       /* [Final] Outerra_Jordan.pdf — full itinerary in js/programs/jordan.js */
       id: "jordan", days: 7, nights: 6,
-      price: 69900, priceRegular: 79900, priceGroup8: 65900,
+      price: 67900, priceRegular: 79900, priceGroup8: 65900,
       flightsIncluded: false, minGroup: 4, page: "jordan.html",
       pdf: "https://drive.google.com/file/d/1p6dHRFyDaeTZMfGedmZJYgYWGlDzYm2I/view",
       img: "assets/img/petra-800.jpg",

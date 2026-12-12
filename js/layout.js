@@ -47,7 +47,7 @@
     '<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></symbol>' +
     '<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M5 10v8M9 10v8M15 10v8M19 10v8M12 3l9 5H3z"/></symbol>' +
     '<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>' +
-    '<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></symbol>' +
+    '<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.8"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></symbol>' +
     '<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2v20l3-2 2 2 2-2 2 2 2-2 3 2V2l-3 2-2-2-2 2-2-2-2 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>' +
     "</svg>";
 
@@ -65,10 +65,9 @@
     '<header class="site-header" id="top">' +
       '<div class="header-inner">' +
         '<a href="index.html" class="brand" data-i18n-aria="aria.brand">' +
-          '<img class="brand-mark brand-light" src="assets/logo/mark-white.png" alt="" width="240" height="101">' +
-          '<img class="brand-mark brand-dark" src="assets/logo/mark.png" alt="" width="240" height="101">' +
-          '<img class="brand-word brand-light" src="assets/logo/wordmark-white.png" alt="Outerra Travel" width="360" height="104">' +
-          '<img class="brand-word brand-dark" src="assets/logo/wordmark.png" alt="" width="360" height="104">' +
+          '<img class="brand-mark brand-light" src="assets/logo/mark-white.png" alt="" width="886" height="254">' +
+          '<img class="brand-mark brand-dark" src="assets/logo/mark.png" alt="" width="886" height="254">' +
+          '<span class="brand-text"><span class="brand-name">OUTERRA</span><span class="brand-sub">TRAVELS</span></span>' +
         "</a>" +
         '<nav class="main-nav" aria-label="Main"><ul>' + navLinks() + "</ul></nav>" +
         '<div class="header-actions">' +
@@ -95,7 +94,7 @@
     '<footer class="site-footer">' +
       '<div class="container footer-grid">' +
         '<div class="footer-brand">' +
-          '<img src="assets/logo/logo-full-white.png" alt="Outerra Travel" width="420" height="333" loading="lazy">' +
+          '<p class="footer-logo"><img src="assets/logo/mark-white.png" alt="" width="886" height="254" loading="lazy"><span class="brand-text"><span class="brand-name">OUTERRA</span><span class="brand-sub">TRAVELS</span></span></p>' +
           '<p data-i18n="footer.tag"></p>' +
         "</div>" +
         '<nav aria-label="Explore"><h2 data-i18n="footer.explore"></h2><ul>' +

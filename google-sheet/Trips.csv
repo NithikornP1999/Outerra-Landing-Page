@@ -1,5 +1,5 @@
 ﻿id,show,country_en,country_th,region_en,region_th,name_en,name_th,blurb_en,blurb_th,days,nights,price_thb,styles,image_url
-jordan,yes,Jordan,จอร์แดน,,,Jordan: Where Iconic Culture Meets Natural Diversity,จอร์แดน: เมื่อวัฒนธรรมระดับตำนาน พบกับธรรมชาติที่หลากหลาย,,,7,6,69900,"history, photo, hiking, backpacker",assets/img/petra-800.jpg
+jordan,yes,Jordan,จอร์แดน,,,Jordan: Where Iconic Culture Meets Natural Diversity,จอร์แดน: เมื่อวัฒนธรรมระดับตำนาน พบกับธรรมชาติที่หลากหลาย,,,7,6,67900,"history, photo, hiking, backpacker",assets/img/petra-800.jpg
 saudi,yes,Saudi Arabia,ซาอุดิอาระเบีย,,,Saudi Arabia: Where Tradition Meets Modernity,ซาอุดิอาระเบีย: เมื่อความศักดิ์สิทธิ์ พบกับความทันสมัย,,,8,7,99900,"history, photo, comfort, shopping",assets/img/stock/saudi-hegra.jpg
 oman,yes,Oman,โอมาน,,,Oman: Hidden Gem of the Middle East,โอมาน: อัญมณีที่ซ่อนอยู่แห่งตะวันออกกลาง,,,8,7,59900,"history, photo, comfort, shopping",assets/img/oman-800.jpg
 tajikistan,yes,Tajikistan,ทาจิกิสถาน,,,Tajikistan,ทาจิกิสถาน,,,,,,,assets/img/stock/tajikistan.jpg
