@@ -8,13 +8,12 @@
 
   /* Menu: [file, translation key]. The current page is highlighted. */
   var NAV = [
-    ["destinations.html", "nav.destinations"],
-    ["calendar.html", "nav.calendar"],
-    ["styles.html", "nav.styles"],
-    ["about.html", "nav.about"],
-    ["faq.html", "nav.faq"],
-    ["contact.html", "nav.contact"],
-    ["payment.html", "nav.payment"]
+    ["destinations.html", "menu.destinations"],
+    ["calendar.html", "menu.calendar"],
+    ["about.html", "menu.about"],
+    ["blog.html", "menu.blog"],
+    ["private.html", "menu.private"],
+    ["contact.html", "menu.contact"]
   ];
 
   var SPRITE =
@@ -67,15 +66,11 @@
         '<a href="index.html" class="brand" data-i18n-aria="aria.brand">' +
           '<span class="brand-lockup"><img class="brand-mark brand-light" src="assets/logo/mark-white.png" alt="" width="886" height="254"><img class="brand-mark brand-dark" src="assets/logo/mark.png" alt="" width="886" height="254"><span class="brand-name">Outerra</span><span class="brand-sub">Travels</span></span>' +
         "</a>" +
-        '<nav class="main-nav" aria-label="Main"><ul><li><a href="index.html"' + (here === "index.html" ? ' aria-current="page"' : "") + ' data-i18n="nav.home"></a></li>' + navLinks() + "</ul></nav>" +
+        '<nav class="main-nav" aria-label="Main"><ul>' + navLinks() + "</ul></nav>" +
         '<div class="header-actions">' +
           '<button class="lang-toggle" type="button" id="langToggle" data-i18n-aria="aria.lang">' +
             '<svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="lang-code" id="langCode">EN</span>' +
           "</button>" +
-          '<a class="btn btn-light btn-sm header-cta js-line-only" href="#" target="_blank" rel="noopener">' +
-            '<svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.line"></span></a>' +
-          '<a class="btn btn-light btn-sm header-cta js-no-line" href="contact.html">' +
-            '<svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="cta.inquire"></span></a>' +
           '<button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileNav">' +
             '<svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="sr-only" data-i18n="nav.menu"></span>' +
           "</button>" +
@@ -99,9 +94,11 @@
           '<li><a href="destinations.html" data-i18n="nav.destinations"></a></li>' +
           '<li><a href="calendar.html" data-i18n="nav.calendar"></a></li>' +
           '<li><a href="styles.html" data-i18n="nav.styles"></a></li>' +
+          '<li><a href="private.html" data-i18n="menu.private"></a></li>' +
         "</ul></nav>" +
         '<nav aria-label="Company"><h2 data-i18n="footer.company"></h2><ul>' +
           '<li><a href="about.html" data-i18n="nav.about"></a></li>' +
+          '<li><a href="blog.html" data-i18n="menu.blog"></a></li>' +
           '<li><a href="faq.html" data-i18n="nav.faq"></a></li>' +
           '<li><a href="contact.html" data-i18n="nav.contact"></a></li>' +
           '<li><a href="payment.html" data-i18n="nav.payment"></a></li>' +

@@ -1330,3 +1330,39 @@ html[lang="th"] .vs-btn { font-family: var(--font-th-head); letter-spacing: .01e
 .vs-head .section-title::after { margin-left: auto; margin-right: auto; }
 .vs-compare { max-width: 1040px; width: 100%; margin: 0 auto; text-align: center; }
 .vs-rows, .vs-legend { text-align: left; }
+
+/* Header v4 (2026-12-15): 6 links in plain case, language button only */
+.main-nav ul { gap: 6px; }
+.main-nav a, html[lang="th"] .main-nav a { text-transform: none; letter-spacing: .01em; font-weight: 600; font-size: 15px; padding: 10px 14px; }
+html[lang="th"] .main-nav a { font-family: var(--font-th-head); font-weight: 500; font-size: 16px; }
+.main-nav a::after { left: 14px; right: 14px; bottom: 2px; }
+@media (max-width: 1499px) and (min-width: 1200px) {
+  .main-nav a, html[lang="th"] .main-nav a { padding: 10px 12px; font-size: 14.5px; letter-spacing: .01em; }
+  html[lang="th"] .main-nav a { font-size: 15.5px; }
+  .main-nav a::after { left: 12px; right: 12px; }
+}
+@media (min-width: 1100px) and (max-width: 1199px) { .main-nav { display: block; } .menu-toggle { display: none; } }
+@media (max-width: 1099px) { .main-nav { display: none; } }
+.lang-toggle { border-radius: 999px; padding: 0 16px; }
+
+/* Blog (blank for now) */
+.blog-empty { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding: 48px 20px 64px; color: var(--ink-muted); }
+.blog-empty-icon { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 50%; background: rgba(71, 169, 146, .12); color: var(--turq-ink); }
+.blog-empty-icon .icon { width: 30px; height: 30px; }
+.blog-empty p { font-size: 17px; max-width: 46ch; }
+.blog-grid:empty { display: none; }
+
+/* Private tour */
+.pv-benefits { list-style: none; margin: 0 0 var(--s-8); padding: 0; display: grid; gap: 16px; }
+@media (min-width: 760px) { .pv-benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pv-benefits li { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.pv-ico { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(71, 169, 146, .12); color: var(--turq-ink); margin-bottom: 14px; }
+.pv-ico .icon { width: 22px; height: 22px; }
+.pv-benefits h2 { font-size: 18px; font-weight: 600; margin-bottom: 6px; color: var(--cyan-900); }
+html[lang="th"] .pv-benefits h2 { font-family: var(--font-th-head); }
+.pv-benefits p { font-size: 15px; color: var(--ink-muted); }
+.pv-form-title { font-size: 22px; font-weight: 600; margin-bottom: 18px; color: var(--cyan-900); }
+html[lang="th"] .pv-form-title { font-family: var(--font-th-head); }
+.field-check { display: flex; align-items: flex-end; }
+.field-check label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; cursor: pointer; }
+.field-check input { width: 18px; height: 18px; accent-color: var(--turq-ink); }

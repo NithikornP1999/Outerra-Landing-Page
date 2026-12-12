@@ -157,6 +157,7 @@
     // Dictionary strings are our own (only <em> markup), so innerHTML is safe.
     $$("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
     $$("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+    $$("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
     var titleKey = document.body.getAttribute("data-title");
     if (titleKey) document.title = t(titleKey);
     $("#langCode").textContent = state.lang.toUpperCase();
@@ -672,6 +673,31 @@
     fGuests.innerHTML = guestOptions(fGuests.value || store("outerra-guests") || "2");
   }
 
+  /* ---------- PRIVATE TOUR (program list) ---------- */
+  // Programs come from the join-group trips in data.js; ?trip=<id> preselects one.
+  function renderPrivateSelects() {
+    var fProgram = $("#fProgram");
+    if (!fProgram) return;
+    var current = fProgram.value || (params.get("trip") || "").split("|")[0];
+    var open = TRIPS.filter(function (tr) { return !tr.tbc; });
+    var soon = TRIPS.filter(function (tr) { return tr.tbc; });
+    var group = function (label, list) {
+      return list.length ? '<optgroup label="' + esc(label) + '">' + list.map(function (tr) {
+        return option(tr.id, L(tr.name) + (tr.days ? " · " + t("pkg.days", { d: tr.days, n: tr.nights }) : ""));
+      }).join("") + "</optgroup>" : "";
+    };
+    fProgram.innerHTML = option("", t("pv.programPick")) + group(t("pv.groupJoin"), open) + group(t("pv.groupSoon"), soon) +
+      option("other", t("pv.programOther"));
+    fProgram.value = current;
+    if (fProgram.value !== current) fProgram.value = "";
+    var fGuests = $("#fGuests");
+    fGuests.innerHTML = guestOptions(fGuests.value || "4");
+    var from = $("#fFrom"), to = $("#fTo");
+    var today = new Date().toISOString().slice(0, 10);
+    from.min = today; to.min = from.value || today;
+    from.onchange = function () { to.min = from.value || today; if (to.value && to.value < from.value) to.value = ""; };
+  }
+
   /* ---------- render everything for this page ---------- */
   function renderData() {
     renderHome();
@@ -680,6 +706,7 @@
     renderCalendarFilters();
     renderCalendar();
     renderContactSelects();
+    renderPrivateSelects();
     renderProgram();
     $$(".js-loading").forEach(function (el) { el.hidden = true; });
     observeReveals();
@@ -746,7 +773,7 @@
     menuBtn.querySelector("use").setAttribute("href", open ? "#i-x" : "#i-menu");
   }
   menuBtn.addEventListener("click", function () { setMenu(menuBtn.getAttribute("aria-expanded") !== "true"); });
-  window.matchMedia("(min-width: 1200px)").addEventListener("change", function (mq) { if (mq.matches) setMenu(false); });
+  window.matchMedia("(min-width: 1100px)").addEventListener("change", function (mq) { if (mq.matches) setMenu(false); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") { setMenu(false); menuBtn.focus(); }
   });
