@@ -92,11 +92,14 @@ window.OUTERRA_PROGRAMS.saudi = {
       stay: { en: "Jeddah", th: "เจดดาห์" } },
     { day: 2, photos: ["assets/img/stock/saudi-jeddah.jpg"], place: { en: "Jeddah & Al Balad", th: "เจดดาห์ & ย่านอัลบาลัด" },
       items: [
-        { time: "", en: "Walk through Al Balad and Jeddah Old Town.", th: "เดินเล่นในย่าน Al Balad และ Jeddah Old Town" },
-        { time: "", en: "Beit Nassif Museum, on the local history of Saudi Arabia; Al Tayebat Museum of antiquities and Islamic art (optional).", th: "พิพิธภัณฑ์เบอิต นาซซีฟ (Beit Nassif Museum) ที่แสดงเรื่องราวประวัติศาสตร์ท้องถิ่น และพิพิธภัณฑ์อัล ตาเยบัต (Al Tayebat Museum) แห่งโบราณวัตถุและศิลปะอิสลาม (ไม่บังคับเข้า)" },
-        { time: "", en: "Souq Al Alawi, a traditional Arab market, and Makkah Gate, the gateway to Mecca.", th: "ซูก อัล อะลาวี (Souq Al Alawi) ตลาดดั้งเดิมสไตล์อาหรับ และ Makkah Gate ประตูสู่นครเมกกะห์" },
-        { time: "", en: "Jaffali Mosque, the city's landmark on the lagoon; teamLab Borderless interactive digital art (optional).", th: "Jaffali Mosque มัสยิดแลนด์มาร์กประจำเมือง ตั้งอยู่ริมทะเลสาบ และ teamLab Borderless พิพิธภัณฑ์ศิลปะแบบ interactive digital art (ไม่บังคับเข้า)" },
-        { time: "18:30", en: "An evening on the Jeddah Waterfront with the King Fahd's Fountain show.", th: "เดินเล่นย่าน Jeddah Waterfront ในยามค่ำคืน พร้อมชมการแสดงน้ำพุ King Fahd's Fountain ตั้งแต่เวลา 18.30 เป็นต้นไป" }
+        { time: "", en: "A walk through **Al Balad** and **Jeddah Old Town**.", th: "เดินเล่นในย่าน **Al Balad** และ **Jeddah Old Town**" },
+        { time: "", en: "**Beit Nassif Museum**, telling the local history of Saudi Arabia.", th: "**พิพิธภัณฑ์เบอิต นาซซีฟ (Beit Nassif Museum)** พิพิธภัณฑ์ที่แสดงเรื่องราวประวัติศาสตร์ท้องถิ่นของซาอุดิอาระเบีย" },
+        { time: "", en: "**Al Tayebat Museum** of antiquities and Islamic art (optional).", th: "พิพิธภัณฑ์อัล ตาเยบัต **(Al Tayebat Museum)** พิพิธภัณฑ์แห่งโบราณวัตถุและศิลปะอิสลาม (ไม่บังคับเข้า)" },
+        { time: "", en: "**Souq Al Alawi**, a traditional Arab market.", th: "ซูก อัล อะลาวี **(Souq Al Alawi)** ตลาดดั้งเดิมสไตล์อาหรับ" },
+        { time: "", en: "**Makkah Gate**, the gateway to Mecca.", th: "**Makkah Gate** ประตูสู่นครเมกกะห์" },
+        { time: "", en: "**Jaffali Mosque**, the city's landmark mosque on the lagoon.", th: "**Jaffali Mosque** มัสยิดแลนด์มาร์กประจำเมือง ตั้งอยู่ริมทะเลสาบ" },
+        { time: "", en: "**teamLab Borderless**, a museum of interactive digital art (optional).", th: "**teamLab Borderless Museum** พิพิธภัณฑ์ศิลปะแบบ interactive digital art (ไม่บังคับเข้า)" },
+        { time: "", en: "An evening walk on the **Jeddah Waterfront** with the **King Fahd's Fountain** show, from 18:30.", th: "เดินเล่นย่าน **Jeddah Waterfront** ในยามค่ำคืน พร้อมชมการแสดงน้ำพุ **King Fahd's Fountain** ตั้งแต่เวลา 18.30 เป็นต้นไป" }
       ],
       stay: { en: "Jeddah", th: "เจดดาห์" } },
     { day: 3, photos: ["assets/img/stock/saudi-madinah.jpg"], place: { en: "Road to Madinah", th: "เดินทางสู่เมดินา" },
@@ -119,22 +122,29 @@ window.OUTERRA_PROGRAMS.saudi = {
       stay: { en: "Madinah", th: "เมดินา" } },
     { day: 5, photos: ["assets/img/stock/saudi-elephant.jpg", "assets/img/stock/saudi-alula.jpg"], place: { en: "Road to AlUla", th: "เดินทางสู่อัลอุลา" },
       items: [
-        { time: "09:00", en: "Drive to AlUla (about 4 hours).", th: "ออกจากที่พักเดินทางไปยัง AlUla ใช้เวลาเดินทางประมาณ 4 ชั่วโมง" },
+        { time: "09:00", en: "Leave for AlUla, about 4 hours on the road.", th: "ออกจากที่พักเดินทางไปยัง AlUla ใช้เวลาเดินทางประมาณ 4 ชั่วโมง" },
         { time: "13:00", en: "Lunch in AlUla.", th: "รับประทานอาหารกลางวันที่ AlUla" },
-        { time: "14:00", en: "AlUla Old Town, the Al Jadidah Arts District, AlUla Public Library, and rock and desert sightseeing including Elephant Rock.", th: "เที่ยวในเมือง AlUla Old Town, Al Jadidah Arts District, AlUla Public Library และ Rock & Desert Sightseeing (รวมถึงชมหินช้าง แลนด์มาร์กแห่ง AlUla)" },
-        { time: "18:00", en: "Sunset at Harrat Viewpoint.", th: "ชมพระอาทิตย์ตกที่ Harrat Viewpoint" },
-        { time: "19:00", en: "Check in at Caravan by Habitas AlUla.", th: "เช็คอินที่พัก Caravan by Habitas AlUla" }
+        { time: "14:00", en: "Exploring **AlUla Old Town**:", th: "เที่ยวในเมือง **AlUla Old Town**",
+          sub: [
+            { en: "AlUla Old Town", th: "AlUla Old Town" },
+            { en: "Al Jadidah Arts District", th: "Al Jadidah Arts District" },
+            { en: "AlUla Public Library", th: "AlUla Public Library" },
+            { en: "Rock & desert sightseeing, including Elephant Rock, AlUla's landmark", th: "Rock & Desert Sightseeing (รวมถึงชมหินช้าง แลนด์มาร์กแห่ง AlUla)" }
+          ] },
+        { time: "18:00", en: "Sunset at **Harrat Viewpoint**.", th: "ชมพระอาทิตย์ตกที่ **Harrat Viewpoint**" },
+        { time: "19:00", en: "Check in at **Caravan by Habitas AlUla**.", th: "เช็คอินที่พัก **Caravan by Habitas AlUla**" }
       ],
       stay: { en: "Caravan by Habitas AlUla", th: "Caravan by Habitas AlUla" } },
     { day: 6, photos: ["assets/img/stock/saudi-hegra.jpg", "assets/img/stock/saudi-maraya.jpg"], place: { en: "Hegra & wellness", th: "เฮกรา & Wellness" },
       items: [
         { time: "06:30", en: "Sunrise yoga.", th: "โยคะดูพระอาทิตย์ตอนเช้า" },
-        { time: "08:30", en: "Hegra tour, about 2–3 hours.", th: "เริ่ม Hegra Tour ใช้เวลาประมาณ 2–3 ชั่วโมง" },
-        { time: "11:30", en: "Lunch.", th: "เสร็จจากทัวร์และรับประทานอาหารกลางวัน" },
-        { time: "13:00", en: "Maraya, the world's largest mirrored building.", th: "Maraya อาคารหุ้มกระจกเงาที่ใหญ่ที่สุดในโลก" },
-        { time: "15:00", en: "Free time to enjoy the resort.", th: "กลับสู่ที่พัก ช่วงเวลาอิสระในการใช้ facility" },
-        { time: "16:30", en: "Canyon soundbath at the resort.", th: "Canyon Soundbath 1 ใน facility จากที่พักเครือ Our Habitas" },
-        { time: "18:30", en: "Dinner, then a desert campfire and stargazing.", th: "รับประทานอาหารเย็น กลางคืนแคมป์ไฟทะเลทราย นอนดูดาวในยามค่ำคืน" }
+        { time: "08:30", en: "Start the **Hegra Tour**, about 2–3 hours.", th: "เริ่ม **Hegra Tour** ใช้เวลาประมาณ 2–3 ชั่วโมง" },
+        { time: "11:30", en: "End of the tour, then lunch.", th: "เสร็จจากทัวร์และรับประทานอาหารกลางวัน" },
+        { time: "13:00", en: "**Maraya**, the world's largest mirrored building.", th: "**Maraya** อาคารหุ้มกระจกเงาที่ใหญ่ที่สุดในโลก" },
+        { time: "15:00", en: "Back to the resort, with free time to enjoy its facilities.", th: "กลับสู่ที่พัก ช่วงเวลาอิสระในการใช้ facility" },
+        { time: "16:30", en: "**Canyon Soundbath**, one of the resort's Our Habitas facilities.", th: "**Canyon Soundbath** 1 ใน facility จากทางที่พักเครือ Our Habitas" },
+        { time: "18:30", en: "Dinner.", th: "รับประทานอาหารเย็น" },
+        { time: { en: "Night", th: "กลางคืน" }, en: "A **desert campfire** and stargazing.", th: "**แคมป์ไฟทะเลทราย นอนดูดาว**ในยามค่ำคืน" }
       ],
       stay: { en: "Caravan by Habitas AlUla", th: "Caravan by Habitas AlUla" } },
     { day: 7, photos: ["assets/img/stock/saudi-hero.jpg"], place: { en: "Back to Jeddah", th: "กลับสู่เจดดาห์" },

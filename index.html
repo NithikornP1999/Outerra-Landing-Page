@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nunito+Sans:wght@300;400;600;700&family=Prompt:wght@400;500;600&family=Noto+Sans+Thai+Looped:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/petra-1600.jpg">
-  <link rel="stylesheet" href="css/styles.css?v=20261214">
+  <link rel="stylesheet" href="css/styles.css?v=20261215">
 </head>
 <body data-page="home" data-title="title.home">
 <main id="main" tabindex="-1">
@@ -49,14 +49,6 @@
         </form>
       </div>
     </div>
-
-    <!-- Stats: the first three numbers are PLACEHOLDERS; destination count comes from your trips -->
-    <ul class="stats" aria-label="Outerra in numbers">
-      <li class="stat"><span class="stat-num">1,200+</span><span class="stat-label" data-i18n="stats.travellers">Happy travellers</span></li>
-      <li class="stat"><span class="stat-num">08</span><span class="stat-label" data-i18n="stats.years">Years leading tours</span></li>
-      <li class="stat"><span class="stat-num js-trip-count">09</span><span class="stat-label" data-i18n="stats.dest">Destinations in 2027</span></li>
-      <li class="stat"><span class="stat-num">4.9</span><span class="stat-label" data-i18n="stats.rating">Average rating</span></li>
-    </ul>
   </section>
 
   <!-- THE CLUB: not a tour, a travel companion -->
@@ -69,16 +61,19 @@
       </div>
       <ol class="pillars">
         <li class="pillar">
+          <span class="pillar-icon" aria-hidden="true"><svg class="icon"><use href="#i-compass"/></svg><span class="pillar-num">01</span></span>
           <span class="pillar-tag tag-gold" data-i18n="club.p1tag">Experience</span>
           <h3 data-i18n="club.p1t">Because travel is more than sightseeing</h3>
           <p data-i18n-html="club.p1d">In a world full of noise, Outerra wants to <strong>bring everyone into the natural world</strong>, with <strong>experiences that are different</strong> from an ordinary trip.</p>
         </li>
         <li class="pillar">
+          <span class="pillar-icon" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg><span class="pillar-num">02</span></span>
           <span class="pillar-tag tag-rust" data-i18n="club.p2tag">Travel companions</span>
           <h3 data-i18n="club.p2t">A space to discover new worlds</h3>
           <p data-i18n-html="club.p2d">As we grow up, <strong>finding people to travel with isn't always easy</strong>. Here, everyone gets the chance to <strong>be ready to set off</strong> for somewhere new.</p>
         </li>
         <li class="pillar">
+          <span class="pillar-icon" aria-hidden="true"><svg class="icon"><use href="#i-group"/></svg><span class="pillar-num">03</span></span>
           <span class="pillar-tag tag-teal" data-i18n="club.p3tag">A space for everyone</span>
           <h3 data-i18n="club.p3t">Building a community together</h3>
           <p data-i18n-html="club.p3d">Beyond exploring new places, Outerra wants to <strong>connect people who share the same taste</strong>, to set off on adventures and make good memories together.</p>
@@ -95,18 +90,51 @@
         <h2 id="vsTitle" class="section-title" data-i18n-html="vs.title">How we're <em>different</em></h2>
         <p class="section-lede" data-i18n="vs.lede">A travel club travels differently from a coach tour. Here is what that means on the road.</p>
       </div>
-      <div class="vs-table-wrap">
-        <table class="vs-table">
-          <thead><tr><th scope="col"><span class="sr-only" data-i18n="pg.diffTopic">Topic</span></th><th scope="col">Outerra</th><th scope="col" data-i18n="pg.diffThem">A typical tour</th></tr></thead>
-          <tbody>
-            <tr><th scope="row" data-i18n="vs.r1">Group size</th><td data-i18n="vs.r1a">Small: no more than 5 per vehicle</td><td data-i18n="vs.r1b">Large groups on a coach</td></tr>
-            <tr><th scope="row" data-i18n="vs.r2">Timing</th><td data-i18n="vs.r2a">Flexible, adjusted when something comes up</td><td data-i18n="vs.r2b">Fixed early starts</td></tr>
-            <tr><th scope="row" data-i18n="vs.r3">Your trip leader</th><td data-i18n="vs.r3a">Walks with you everywhere, into the water and all the way in</td><td data-i18n="vs.r3b">Waits at the entrance</td></tr>
-            <tr><th scope="row" data-i18n="vs.r4">The plan</th><td data-i18n="vs.r4a">Unhurried, with time to enjoy each place</td><td data-i18n="vs.r4b">A squeezed schedule</td></tr>
-            <tr><th scope="row" data-i18n="vs.r5">Price</th><td data-i18n="vs.r5a">No compulsory tips</td><td data-i18n="vs.r5b">Extra charges may apply</td></tr>
-            <tr><th scope="row" data-i18n="vs.r6">Food</th><td data-i18n="vs.r6a">Your choice, change it whenever you like</td><td data-i18n="vs.r6b">Set menus, no choice</td></tr>
-          </tbody>
-        </table>
+      <div class="vs-compare" id="vsCompare" data-view="both">
+        <div class="vs-switch" role="group" data-i18n-aria="vs.switch">
+          <button type="button" class="vs-btn" data-view="both" aria-pressed="true" data-i18n="vs.both"></button>
+          <button type="button" class="vs-btn" data-view="us" aria-pressed="false">Outerra</button>
+          <button type="button" class="vs-btn" data-view="them" aria-pressed="false" data-i18n="pg.diffThem"></button>
+        </div>
+        <div class="vs-legend" aria-hidden="true"><span class="vs-l-us">Outerra</span><span class="vs-l-them" data-i18n="pg.diffThem"></span></div>
+        <ol class="vs-rows">
+          <li class="vs-row">
+            <span class="vs-ico" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+            <h3 class="vs-topic" data-i18n="vs.r1"></h3>
+            <p class="vs-us"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Outerra: </span><span data-i18n="vs.r1a"></span></p>
+            <p class="vs-them"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span class="sr-only" data-i18n="pg.diffThem"></span><span data-i18n="vs.r1b"></span></p>
+          </li>
+          <li class="vs-row">
+            <span class="vs-ico" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
+            <h3 class="vs-topic" data-i18n="vs.r2"></h3>
+            <p class="vs-us"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Outerra: </span><span data-i18n="vs.r2a"></span></p>
+            <p class="vs-them"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span class="sr-only" data-i18n="pg.diffThem"></span><span data-i18n="vs.r2b"></span></p>
+          </li>
+          <li class="vs-row">
+            <span class="vs-ico" aria-hidden="true"><svg class="icon"><use href="#i-compass"/></svg></span>
+            <h3 class="vs-topic" data-i18n="vs.r3"></h3>
+            <p class="vs-us"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Outerra: </span><span data-i18n="vs.r3a"></span></p>
+            <p class="vs-them"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span class="sr-only" data-i18n="pg.diffThem"></span><span data-i18n="vs.r3b"></span></p>
+          </li>
+          <li class="vs-row">
+            <span class="vs-ico" aria-hidden="true"><svg class="icon"><use href="#i-cal"/></svg></span>
+            <h3 class="vs-topic" data-i18n="vs.r4"></h3>
+            <p class="vs-us"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Outerra: </span><span data-i18n="vs.r4a"></span></p>
+            <p class="vs-them"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span class="sr-only" data-i18n="pg.diffThem"></span><span data-i18n="vs.r4b"></span></p>
+          </li>
+          <li class="vs-row">
+            <span class="vs-ico" aria-hidden="true"><svg class="icon"><use href="#i-tag"/></svg></span>
+            <h3 class="vs-topic" data-i18n="vs.r5"></h3>
+            <p class="vs-us"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Outerra: </span><span data-i18n="vs.r5a"></span></p>
+            <p class="vs-them"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span class="sr-only" data-i18n="pg.diffThem"></span><span data-i18n="vs.r5b"></span></p>
+          </li>
+          <li class="vs-row">
+            <span class="vs-ico" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></span>
+            <h3 class="vs-topic" data-i18n="vs.r6"></h3>
+            <p class="vs-us"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Outerra: </span><span data-i18n="vs.r6a"></span></p>
+            <p class="vs-them"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span class="sr-only" data-i18n="pg.diffThem"></span><span data-i18n="vs.r6b"></span></p>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
@@ -154,9 +182,9 @@
   </section>
 
 </main>
-<script src="js/data.js?v=20261214"></script>
-<script src="js/i18n.js?v=20261214"></script>
-<script src="js/layout.js?v=20261214"></script>
-<script src="js/main.js?v=20261214"></script>
+<script src="js/data.js?v=20261215"></script>
+<script src="js/i18n.js?v=20261215"></script>
+<script src="js/layout.js?v=20261215"></script>
+<script src="js/main.js?v=20261215"></script>
 </body>
 </html>

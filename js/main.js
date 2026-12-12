@@ -557,7 +557,9 @@
           '<h3 class="tp-panel-title">' + esc(L(d.place)) + "</h3>" +
           '<ol class="day-items">' + d.items.map(function (it) {
             var time = it.time ? (typeof it.time === "string" ? it.time : L(it.time)) : "";
-            return '<li><span class="day-time">' + esc(time) + "</span><p>" + esc(it[state.lang] || it.en) + "</p></li>";
+            var txt = esc(it[state.lang] || it.en).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+            var sub = (it.sub || []).length ? '<ul class="day-sub">' + it.sub.map(function (x) { return "<li>" + esc(L(x)) + "</li>"; }).join("") + "</ul>" : "";
+            return '<li class="' + (time ? "has-time" : "is-bullet") + '"><span class="day-time">' + esc(time) + "</span><div><p>" + txt + "</p>" + sub + "</div></li>";
           }).join("") + "</ol>" +
           (d.stay ? '<p class="day-stay"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg><span>' + esc(t("pg.stay")) + "</span> " + esc(L(d.stay)) + "</p>" : "") +
           '<div class="tp-panel-nav">' +
@@ -744,8 +746,18 @@
     menuBtn.querySelector("use").setAttribute("href", open ? "#i-x" : "#i-menu");
   }
   menuBtn.addEventListener("click", function () { setMenu(menuBtn.getAttribute("aria-expanded") !== "true"); });
+  window.matchMedia("(min-width: 1200px)").addEventListener("change", function (mq) { if (mq.matches) setMenu(false); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") { setMenu(false); menuBtn.focus(); }
+  });
+
+  /* "How we're different": show both columns, Outerra only, or the typical tour only */
+  var vsBox = $("#vsCompare");
+  if (vsBox) $$(".vs-btn", vsBox).forEach(function (b) {
+    b.addEventListener("click", function () {
+      vsBox.setAttribute("data-view", b.getAttribute("data-view"));
+      $$(".vs-btn", vsBox).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    });
   });
 
   /* scroll reveal */
