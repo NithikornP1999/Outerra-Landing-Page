@@ -122,7 +122,7 @@ window.OUTERRA_PROGRAMS.saudi = {
         { time: "19:00", en: "Dinner.", th: "รับประทานอาหารเย็นและกลับเข้าที่พัก" }
       ],
       stay: { en: "Madinah", th: "เมดินา" } },
-    { day: 5, place: { en: "Road to AlUla", th: "เดินทางสู่อัลอุลา" },
+    { day: 5, photos: ["assets/img/stock/saudi-elephant-night.jpg"], place: { en: "Road to AlUla", th: "เดินทางสู่อัลอุลา" },
       items: [
         { time: "09:00", en: "Leave for AlUla, about 4 hours on the road.", th: "ออกจากที่พักเดินทางไปยัง AlUla ใช้เวลาเดินทางประมาณ 4 ชั่วโมง" },
         { time: "13:00", en: "Lunch in AlUla.", th: "รับประทานอาหารกลางวันที่ AlUla" },
