@@ -31,15 +31,15 @@ window.OUTERRA_PROGRAMS.jordan = {
   ],
 
   highlights: [
-    { img: "assets/img/petra-800.jpg", name: { en: "Petra", th: "นครเพตรา" },
+    { img: "assets/img/stock/jordan-petra.jpg", name: { en: "Petra", th: "นครเพตรา" },
       text: { en: "One of the New 7 Wonders of the World, still a mystery as to who built it.", th: "1 ใน 7 สิ่งมหัศจรรย์แห่งโลกยุคใหม่ ที่ยังไม่รู้ว่าใครสร้าง" } },
     { img: "assets/img/stock/jordan-wadirum.jpg", name: { en: "Wadi Rum", th: "ทะเลทรายวาดิรัม" },
       text: { en: "A natural and cultural World Heritage site in one desert.", th: "มรดกโลกแห่งธรรมชาติและวัฒนธรรมผสมผสานไว้ในที่เดียว" } },
     { img: "assets/img/stock/jordan-camel.jpg", name: { en: "Camel riding", th: "ขี่อูฐบนทะเลทราย" },
       text: { en: "Two hours on a camel across the sands of Wadi Rum.", th: "ขี่อูฐบนทะเลทราย Wadi Rum เป็นระยะเวลา 2 ชั่วโมง" } },
-    { img: "assets/img/stock/jordan-deadsea.jpg", name: { en: "Floating on the Dead Sea", th: "ลอยตัวในทะเลสาบเดดซี" },
+    { img: "assets/img/stock/jordan-deadsea-beach.jpg", name: { en: "Floating on the Dead Sea", th: "ลอยตัวในทะเลสาบเดดซี" },
       text: { en: "The saltiest lake on earth, at the lowest point on land.", th: "ลอยตัวบนทะเลสาบที่เค็มที่สุด และอยู่จุดต่ำสุดของโลก" } },
-    { img: "assets/img/stock/jordan-jerash.jpg", name: { en: "Jerash", th: "นครเจราช" },
+    { img: "assets/img/stock/jordan-jerash-gate.jpg", name: { en: "Jerash", th: "นครเจราช" },
       text: { en: "A Roman city outside Italy, among the best preserved anywhere.", th: "เมืองแห่งอาณาจักรโรมันที่อยู่นอกอิตาลี" } },
     { img: "assets/img/stock/jordan-amman.jpg", name: { en: "Amman Citadel", th: "ป้อมปราการอัมมาน" },
       text: { en: "A hilltop citadel inhabited since the Iron Age.", th: "ป้อมปราการอัมมานที่มีมาตั้งแต่สมัยยุคเหล็ก" } }
@@ -78,7 +78,7 @@ window.OUTERRA_PROGRAMS.jordan = {
   routeTotal: { en: "7 stops across Jordan, north to south", th: "7 จุดหมาย ตลอดเส้นทางทั่วจอร์แดน" },
 
   days: [
-    { day: 1, photos: ["assets/img/stock/jordan-amman.jpg"], place: { en: "Arrival in Amman", th: "เดินทางถึงอัมมาน" },
+    { day: 1, place: { en: "Arrival in Amman", th: "เดินทางถึงอัมมาน" },
       items: [
         { time: "16:30", en: "Pick-up at the airport.", th: "รับรถจากสนามบิน" },
         { time: "17:15", en: "Check in to the hotel and dinner.", th: "เช็คอินเข้าที่พัก และรับประทานอาหารเย็น" }
@@ -91,7 +91,7 @@ window.OUTERRA_PROGRAMS.jordan = {
         { time: { en: "Evening", th: "เย็น" }, en: "Check in, float in the Dead Sea at sunset and try a Dead Sea mud wrap.", th: "เช็คอินเข้าที่พัก แช่ทะเลสาบเดดซีชมพระอาทิตย์ตก และพอกโคลนจากทะเลสาบเดดซี" }
       ],
       stay: { en: "Dead Sea", th: "เดดซี" } },
-    { day: 3, photos: ["assets/img/stock/jordan-wadirum.jpg", "assets/img/stock/jordan-camel.jpg"], place: { en: "Al Karak – King's Highway – Wadi Rum", th: "เครัค – ทางหลวงแห่งกษัตริย์ – วาดิรัม" },
+    { day: 3, place: { en: "Al Karak – King's Highway – Wadi Rum", th: "เครัค – ทางหลวงแห่งกษัตริย์ – วาดิรัม" },
       items: [
         { time: "10:00", en: "Check out.", th: "เช็คเอาท์และออกจากที่พัก" },
         { time: "12:00", en: "Lunch, then Kerak Castle, a large Crusader-era fortress, and St. George Greek Orthodox Church, home of the oldest mosaic map.", th: "แวะรับประทานอาหารกลางวัน เที่ยว Kerak Castle ป้อมปราการยุคกลางขนาดใหญ่ในสมัยสงครามครูเสด และ St. George Greek Orthodox Church โบสถ์คริสต์นิกายออร์ธอดอกซ์ ที่ประดิษฐานแผนที่โมเสกที่เก่าแก่ที่สุด" },
@@ -100,7 +100,7 @@ window.OUTERRA_PROGRAMS.jordan = {
         { time: "18:00", en: "Explore Wadi Rum and watch the stars at night.", th: "สำรวจ Wadi Rum ชมดาวตอนกลางคืน" }
       ],
       stay: { en: "Wadi Rum", th: "วาดิรัม" } },
-    { day: 4, photos: ["assets/img/stock/jordan-camel.jpg", "assets/img/petra-800.jpg"], place: { en: "Wadi Rum – Petra", th: "วาดิรัม – เพตรา" },
+    { day: 4, place: { en: "Wadi Rum – Petra", th: "วาดิรัม – เพตรา" },
       items: [
         { time: "08:30", en: "4WD desert tour: the Nabataean Temple, film locations of Star Wars, Dune and The Martian, the Red Sand Dune and Lawrence's Spring with its ancient inscriptions, and a camel ride.", th: "เริ่มทัวร์ทะเลทราย 4WD ทะเลทรายวาดิรัม ชม Nabataean Temple ศาสนสถานดั้งเดิมของชาวนาบาเทียน ชมสถานที่ถ่ายทำภาพยนตร์ Hollywood อย่าง Star Wars, Dune และ The Martian ชม Red Sand Dune และ Lawrence's Spring ภาพขีดเขียนสมัยโบราณ และขี่อูฐ Wadi Rum" },
         { time: "12:00", en: "Lunch.", th: "รับประทานอาหารเที่ยง" },
@@ -111,7 +111,7 @@ window.OUTERRA_PROGRAMS.jordan = {
         { time: "20:30", en: "Optional: Petra by Night.", th: "(Optional) Petra Night" }
       ],
       stay: { en: "Petra", th: "เพตรา" } },
-    { day: 5, photos: ["assets/img/petra-800.jpg"], place: { en: "Petra – Ma'in Hot Springs – Amman", th: "เพตรา – น้ำพุร้อนมาอิน – อัมมาน" },
+    { day: 5, place: { en: "Petra – Ma'in Hot Springs – Amman", th: "เพตรา – น้ำพุร้อนมาอิน – อัมมาน" },
       items: [
         { time: "07:00", en: "Little Petra.", th: "เริ่มเที่ยวและถ่ายรูป Little Petra" },
         { time: "07:30", en: "Back Road car to the start of the walk.", th: "นั่งรถ Back Road Car ส่งไปยังจุดเดินแรก" },
@@ -133,7 +133,7 @@ window.OUTERRA_PROGRAMS.jordan = {
         { time: "17:30", en: "Back to the hotel in Amman.", th: "กลับที่พัก Amman" }
       ],
       stay: { en: "Amman", th: "อัมมาน" } },
-    { day: 7, photos: ["assets/img/stock/jordan-amman.jpg"], place: { en: "Departure", th: "เดินทางกลับ" },
+    { day: 7, place: { en: "Departure", th: "เดินทางกลับ" },
       items: [
         { time: "12:00", en: "Lunch.", th: "รับประทานอาหารเที่ยง" },
         { time: "13:00", en: "Check in at Queen Alia International Airport for the flight home.", th: "เช็คอินที่สนามบิน เตรียมตัวกลับบ้าน" }

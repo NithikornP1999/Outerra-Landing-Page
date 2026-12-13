@@ -1389,3 +1389,8 @@ html[lang="th"] .hero-content > .hero-sub { max-width: 660px; }
 .rt-crop { position: relative; overflow: hidden; }
 .rt-crop img { position: absolute; max-width: none; height: auto; display: block; }
 @media (min-width: 760px) { .tp-route.has-img .rt-stops { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; } }
+
+/* Program highlights: 3 per row on desktop, 2 on tablet, 1 on phone */
+.tp-hl { grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 600px) { .tp-hl { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .tp-hl { grid-template-columns: repeat(3, 1fr); } }

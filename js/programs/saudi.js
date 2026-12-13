@@ -46,13 +46,13 @@ window.OUTERRA_PROGRAMS.saudi = {
   highlights: [
     { img: "assets/img/stock/saudi-hegra.jpg", name: { en: "Hegra", th: "เฮกรา" },
       text: { en: "A World Heritage site of culture and archaeology on the Arabian Peninsula.", th: "แหล่งมรดกโลกทางวัฒนธรรมและโบราณคดีแห่งคาบสมุทรอาหรับ" } },
-    { img: "assets/img/stock/saudi-elephant.jpg", name: { en: "Elephant Rock", th: "หินช้าง" },
+    { img: "assets/img/stock/saudi-elephant-day.jpg", name: { en: "Elephant Rock", th: "หินช้าง" },
       text: { en: "AlUla's landmark rock, in its desert setting.", th: "แลนด์มาร์กแห่ง AlUla" } },
     { img: "assets/img/stock/saudi-alula.jpg", name: { en: "AlUla Old Town", th: "เมืองเก่าอัลอุลา" },
       text: { en: "Mud-brick lanes beneath the sandstone cliffs.", th: "เมืองเก่าแห่งอัลอุลา ศูนย์กลางอารยธรรมโบราณ" } },
     { img: "assets/img/stock/saudi-jeddah.jpg", name: { en: "Jeddah", th: "เจดดาห์" },
       text: { en: "Old Al Balad and the Red Sea waterfront.", th: "ย่านเมืองเก่า Al Balad และ Jeddah waterfront" } },
-    { img: "assets/img/stock/saudi-madinah.jpg", name: { en: "Madinah", th: "เมดินา" },
+    { img: "assets/img/stock/saudi-madinah-mosque.jpg", name: { en: "Madinah", th: "เมดินา" },
       text: { en: "The second holiest city in Islam, and the Quba Walkway.", th: "นครศักดิ์สิทธิ์เป็นอันดับสองของโลกมุสลิม และ Quba Walkway" } },
     { img: "assets/img/stock/saudi-maraya.jpg", name: { en: "Maraya", th: "มารายา" },
       text: { en: "The world's largest mirrored building.", th: "อาคารหุ้มกระจกเงาที่ใหญ่ที่สุดในโลก" } }
@@ -87,12 +87,12 @@ window.OUTERRA_PROGRAMS.saudi = {
   routeTotal: { en: "About 1,550 km in total", th: "ระยะทางทั้งหมดตลอดทริป 1,550 กิโลเมตร" },
 
   days: [
-    { day: 1, photos: ["assets/img/stock/saudi-jeddah.jpg"], place: { en: "Arrival in Jeddah", th: "เดินทางถึงเจดดาห์" },
+    { day: 1, place: { en: "Arrival in Jeddah", th: "เดินทางถึงเจดดาห์" },
       items: [
         { time: "", en: "Airport pick-up, dinner and check in.", th: "รับรถจากสนามบิน มุ่งหน้ารับประทานอาหารเย็นและเช็คอินเข้าที่พัก" }
       ],
       stay: { en: "Jeddah", th: "เจดดาห์" } },
-    { day: 2, photos: ["assets/img/stock/saudi-jeddah.jpg"], place: { en: "Jeddah & Al Balad", th: "เจดดาห์ & ย่านอัลบาลัด" },
+    { day: 2, photos: ["assets/img/stock/saudi-jeddah-mosque.jpg"], place: { en: "Jeddah & Al Balad", th: "เจดดาห์ & ย่านอัลบาลัด" },
       items: [
         { time: "", en: "A walk through **Al Balad** and **Jeddah Old Town**.", th: "เดินเล่นในย่าน **Al Balad** และ **Jeddah Old Town**" },
         { time: "", en: "**Beit Nassif Museum**, telling the local history of Saudi Arabia.", th: "**พิพิธภัณฑ์เบอิต นาซซีฟ (Beit Nassif Museum)** พิพิธภัณฑ์ที่แสดงเรื่องราวประวัติศาสตร์ท้องถิ่นของซาอุดิอาระเบีย" },
@@ -113,7 +113,7 @@ window.OUTERRA_PROGRAMS.saudi = {
         { time: "18:00", en: "Dinner.", th: "รับประทานอาหารเย็นและกลับเข้าที่พัก" }
       ],
       stay: { en: "Madinah", th: "เมดินา" } },
-    { day: 4, photos: ["assets/img/stock/saudi-madinah.jpg"], place: { en: "Wadi Al Jinn – Madinah", th: "หุบเขาญิน – เมดินา" },
+    { day: 4, place: { en: "Wadi Al Jinn – Madinah", th: "หุบเขาญิน – เมดินา" },
       items: [
         { time: "10:00", en: "Wadi Al Jinn, where cars seem to roll uphill on their own.", th: "พิสูจน์ปรากฏการณ์รถยนต์เคลื่อนที่เองโดยที่ไม่เหยียบคันเร่ง ที่หุบเขาผี (Wadi Al Jinn)" },
         { time: "12:30", en: "Lunch in Madinah.", th: "รับประทานอาหารเที่ยงที่เมดินา" },
@@ -122,7 +122,7 @@ window.OUTERRA_PROGRAMS.saudi = {
         { time: "19:00", en: "Dinner.", th: "รับประทานอาหารเย็นและกลับเข้าที่พัก" }
       ],
       stay: { en: "Madinah", th: "เมดินา" } },
-    { day: 5, photos: ["assets/img/stock/saudi-elephant.jpg", "assets/img/stock/saudi-alula.jpg"], place: { en: "Road to AlUla", th: "เดินทางสู่อัลอุลา" },
+    { day: 5, place: { en: "Road to AlUla", th: "เดินทางสู่อัลอุลา" },
       items: [
         { time: "09:00", en: "Leave for AlUla, about 4 hours on the road.", th: "ออกจากที่พักเดินทางไปยัง AlUla ใช้เวลาเดินทางประมาณ 4 ชั่วโมง" },
         { time: "13:00", en: "Lunch in AlUla.", th: "รับประทานอาหารกลางวันที่ AlUla" },
@@ -137,7 +137,7 @@ window.OUTERRA_PROGRAMS.saudi = {
         { time: "19:00", en: "Check in at **Caravan by Habitas AlUla**.", th: "เช็คอินที่พัก **Caravan by Habitas AlUla**" }
       ],
       stay: { en: "Caravan by Habitas AlUla", th: "Caravan by Habitas AlUla" } },
-    { day: 6, photos: ["assets/img/stock/saudi-hegra.jpg", "assets/img/stock/saudi-maraya.jpg"], place: { en: "Hegra & wellness", th: "เฮกรา & Wellness" },
+    { day: 6, place: { en: "Hegra & wellness", th: "เฮกรา & Wellness" },
       items: [
         { time: "06:30", en: "Sunrise yoga.", th: "โยคะดูพระอาทิตย์ตอนเช้า" },
         { time: "08:30", en: "Start the **Hegra Tour**, about 2–3 hours.", th: "เริ่ม **Hegra Tour** ใช้เวลาประมาณ 2–3 ชั่วโมง" },
@@ -149,7 +149,7 @@ window.OUTERRA_PROGRAMS.saudi = {
         { time: { en: "Night", th: "กลางคืน" }, en: "A **desert campfire** and stargazing.", th: "**แคมป์ไฟทะเลทราย นอนดูดาว**ในยามค่ำคืน" }
       ],
       stay: { en: "Caravan by Habitas AlUla", th: "Caravan by Habitas AlUla" } },
-    { day: 7, photos: ["assets/img/stock/saudi-hero.jpg"], place: { en: "Back to Jeddah", th: "กลับสู่เจดดาห์" },
+    { day: 7, place: { en: "Back to Jeddah", th: "กลับสู่เจดดาห์" },
       items: [
         { time: "", en: "Leave AlUla after lunch for the drive back to Jeddah (about 8 hours).", th: "กลับสู่เมืองเจดดาห์ โดยจะออกจากเมืองอัลอุลา (AlUla) หลังรับประทานอาหารเที่ยงเสร็จเรียบร้อย ใช้เวลาขับรถประมาณ 8 ชั่วโมง" }
       ],
