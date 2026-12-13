@@ -1381,3 +1381,4 @@ html[lang="th"] :is(p, li) { line-height: 1.75; }
 .vs-head .section-lede { margin-left: auto; margin-right: auto; }
 .page-lede, .section-lede, .club-lede, .hero-sub, .pg-tagline, .pv-benefits p, .blog-empty p { text-wrap: balance; }
 .nb { white-space: nowrap; }
+html[lang="th"] .hero-content > .hero-sub { max-width: 660px; }

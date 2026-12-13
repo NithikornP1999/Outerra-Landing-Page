@@ -277,7 +277,7 @@ window.I18N = {
     "title.home": "Outerra Travel | Travel club จากกรุงเทพฯ",
     "hero.eyebrow": "Outerra · Travel club จากกรุงเทพฯ",
     "hero.title": "ออกไปสำรวจโลกใหม่ <em>ไปด้วยกัน</em>",
-    "hero.sub": "Outerra คือ travel club สำหรับคนที่อยากได้มากกว่าทัวร์ เดินทางเป็นกลุ่มเล็กกับเพื่อนร่วมทางที่มีรสนิยมเดียวกัน ไปยังที่ที่คนไม่ค่อยได้ไป",
+    "hero.sub": "Outerra คือ travel club สำหรับคนที่อยากได้มากกว่าทัวร์<br>เดินทางเป็นกลุ่มเล็กกับเพื่อนร่วมทางที่มีรสนิยมเดียวกัน ไปยังที่ที่คนไม่ค่อยได้ไป",
     "search.dest": "จุดหมาย", "search.month": "เดือน (2570)", "search.guests": "จำนวนผู้เดินทาง", "search.submit": "ค้นหาวันเดินทาง",
     "search.anyDest": "ทุกที่", "search.anyMonth": "ทุกเดือน",
     "stats.travellers": "นักเดินทางที่ประทับใจ", "stats.years": "ปีแห่งประสบการณ์", "stats.dest": "จุดหมายในปี 2570", "stats.rating": "คะแนนรีวิวเฉลี่ย",
