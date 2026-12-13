@@ -55,7 +55,7 @@ window.OUTERRA = {
       id: "jordan", days: 7, nights: 6,
       price: 67900, priceRegular: 79900, priceGroup8: 65900,
       flightsIncluded: false, minGroup: 4, page: "jordan.html",
-      pdf: "https://drive.google.com/file/d/1nAVnjDUmkHIQ5SNbRnW3Wa2RF8v53EW4/view",
+      pdf: "https://drive.google.com/file/d/1vHELTlZbmt1kW0MEWzgoowUzqWZZ7RC-/view",
       img: "assets/img/petra-800.jpg",
       styles: ["history", "photo", "hiking", "backpacker"],
       country: { en: "Jordan", th: "จอร์แดน" },
