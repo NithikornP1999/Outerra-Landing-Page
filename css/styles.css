@@ -1382,3 +1382,10 @@ html[lang="th"] :is(p, li) { line-height: 1.75; }
 .page-lede, .section-lede, .club-lede, .hero-sub, .pg-tagline, .pv-benefits p, .blog-empty p { text-wrap: balance; }
 .nb { white-space: nowrap; }
 html[lang="th"] .hero-content > .hero-sub { max-width: 660px; }
+
+/* Route map image taken from the program PDF */
+.tp-route.has-img { grid-template-columns: 1fr; }
+.tp-route.has-img .rt-map { padding: 0; background: #fff; }
+.rt-crop { position: relative; overflow: hidden; }
+.rt-crop img { position: absolute; max-width: none; height: auto; display: block; }
+@media (min-width: 760px) { .tp-route.has-img .rt-stops { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; } }

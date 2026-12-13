@@ -56,23 +56,25 @@ window.OUTERRA_PROGRAMS.jordan = {
 
   seas: [ { text: "MEDITERRANEAN SEA", x: 3, y: 10 } ],
   route: [
-    { code: "S", name: "Queen Alia Airport", x: 56, y: 30, drive: null,
+    { code: "1", name: "Queen Alia Airport", x: 56, y: 30, drive: null,
       text: { en: "Arrival in Jordan.", th: "เดินทางถึงจอร์แดน" } },
-    { code: "1", name: "Dead Sea", x: 36, y: 28, side: "left", drive: { en: "≈ 55 km", th: "≈ 55 กม." },
+    { code: "2", name: "Dead Sea", x: 36, y: 28, side: "left", drive: { en: "≈ 55 km", th: "≈ 55 กม." },
       text: { en: "Float on the saltiest lake on earth, at its lowest point.", th: "ลอยตัวบนทะเลสาบที่เค็มที่สุด และอยู่จุดต่ำสุดของโลก" } },
-    { code: "2", name: "Al Karak", x: 40, y: 42, drive: { en: "≈ 90 km", th: "≈ 90 กม." },
+    { code: "3", name: "Al Karak", x: 40, y: 42, drive: { en: "≈ 90 km", th: "≈ 90 กม." },
       text: { en: "A key stronghold of the Crusades.", th: "เมืองยุทธศาสตร์สำคัญในยุคสงครามครูเสด" } },
-    { code: "3", name: "Wadi Rum", x: 46, y: 70, drive: { en: "≈ 270 km", th: "≈ 270 กม." },
+    { code: "4", name: "Wadi Rum", x: 46, y: 70, drive: { en: "≈ 270 km", th: "≈ 270 กม." },
       text: { en: "Natural and cultural World Heritage in one place.", th: "มรดกโลกแห่งธรรมชาติและวัฒนธรรมผสมผสานไว้ในที่เดียว" } },
-    { code: "4", name: "Petra", x: 32, y: 58, side: "left", drive: { en: "≈ 110 km", th: "≈ 110 กม." },
+    { code: "5", name: "Petra", x: 32, y: 58, side: "left", drive: { en: "≈ 110 km", th: "≈ 110 กม." },
       text: { en: "One of the New 7 Wonders, its builders still unknown.", th: "1 ใน 7 สิ่งมหัศจรรย์แห่งโลกยุคใหม่ ที่ยังไม่รู้ว่าใครสร้าง" } },
-    { code: "5", name: "Jerash", x: 52, y: 8, drive: { en: "≈ 280 km", th: "≈ 280 กม." },
+    { code: "6", name: "Jerash", x: 52, y: 8, drive: { en: "≈ 280 km", th: "≈ 280 กม." },
       text: { en: "A Roman city outside Italy.", th: "เมืองแห่งอาณาจักรโรมันที่อยู่นอกอิตาลี" } },
-    { code: "6", name: "Amman", x: 54, y: 20, drive: { en: "≈ 50 km", th: "≈ 50 กม." },
+    { code: "7", name: "Amman", x: 54, y: 20, drive: { en: "≈ 50 km", th: "≈ 50 กม." },
       text: { en: "A last day in Jordan's capital.", th: "เก็บตกวันสุดท้ายที่เมืองหลวงแห่งจอร์แดน" } },
     { code: "E", name: "Queen Alia Airport", x: 56, y: 30, drive: null,
       text: { en: "Back to the airport.", th: "กลับสู่สนามบิน" } }
   ],
+  /* Map from the PDF (page 4). crop = [x, y, width, height] of the map inside the image */
+  routeMap: { src: "assets/img/maps/jordan-route.png", size: [1440, 810], crop: [480, 163, 960, 647], patch: [1335, 752, 36, 32, "rgb(234,226,213)"], hideEnd: true },
   routeTotal: { en: "7 stops across Jordan, north to south", th: "7 จุดหมาย ตลอดเส้นทางทั่วจอร์แดน" },
 
   days: [

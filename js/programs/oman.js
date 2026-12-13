@@ -76,6 +76,8 @@ window.OUTERRA_PROGRAMS.oman = {
     { code: "E", name: "Muscat", x: 44, y: 18, drive: { en: "2 hrs", th: "2 ชั่วโมง" },
       text: { en: "Back to the capital.", th: "กลับสู่เมืองหลวง" } }
   ],
+  /* Map from the PDF (page 5). crop = [x, y, width, height] of the map inside the image */
+  routeMap: { src: "assets/img/maps/oman-route.png", size: [1080, 675], crop: [330, 0, 750, 675], patch: [1028, 624, 34, 32, "rgb(233,238,240)"] },
   routeTotal: { en: "About 1,200 km in total", th: "ระยะทางทั้งหมดตลอดทริป 1,200 กิโลเมตร" },
 
   days: [

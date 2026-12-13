@@ -505,7 +505,19 @@
     var seas = (P.seas || []).map(function (m) { return '<text class="rt-sea" x="' + m.x + '" y="' + m.y + '">' + esc(m.text) + "</text>"; }).join("");
     var mapSvg = '<svg viewBox="0 0 100 80" role="img" aria-label="' + esc(t("pg.mapLabel", { r: stops.map(function (s) { return s.name; }).join(", ") })) + '">' +
       seas + '<path class="rt-line" d="' + path + '"/>' + dots + "</svg>";
-    var stopsHtml = stops.map(function (s) {
+    // A map image from the PDF (routeMap in js/programs/<id>.js) replaces the drawn map
+    var RM = P.routeMap;
+    if (RM) {
+      var sz = RM.size, c = RM.crop || [0, 0, sz[0], sz[1]];
+      mapSvg = '<div class="rt-crop" style="aspect-ratio:' + c[2] + "/" + c[3] + '"><img src="' + esc(RM.src) + '" alt="' +
+        esc(t("pg.mapLabel", { r: stops.map(function (s) { return s.name; }).join(", ") })) + '" width="' + sz[0] + '" height="' + sz[1] + '" decoding="async" style="width:' +
+        (sz[0] / c[2] * 100).toFixed(3) + "%;left:" + (-c[0] / c[2] * 100).toFixed(3) + "%;top:" + (-c[1] / c[3] * 100).toFixed(3) + '%">' +
+        // patch = [x, y, w, h, colour]: paints over the PDF page number
+        (RM.patch ? '<span aria-hidden="true" style="position:absolute;background:' + RM.patch[4] + ";left:" + ((RM.patch[0] - c[0]) / c[2] * 100).toFixed(3) + "%;top:" +
+          ((RM.patch[1] - c[1]) / c[3] * 100).toFixed(3) + "%;width:" + (RM.patch[2] / c[2] * 100).toFixed(3) + "%;height:" + (RM.patch[3] / c[3] * 100).toFixed(3) + '%"></span>' : "") +
+        "</div>";
+    }
+    var stopsHtml = stops.filter(function (s) { return !(RM && RM.hideEnd && s.code === "E"); }).map(function (s) {
       return '<li><span class="rt-code">' + esc(s.code) + "</span><div><h4>" + esc(s.name) + "</h4>" +
         (s.drive ? '<p class="rt-drive">' + esc(t("pg.drive", { h: L(s.drive) })) + "</p>" : "") +
         "<p>" + esc(L(s.text)) + "</p></div></li>";
@@ -546,7 +558,7 @@
       ((P.activities || []).length ? '<h4 class="tp-sub">' + esc(t("pg.actTitle")) + '</h4><ul class="tick-list">' + li(P.activities) + "</ul>" +
         (P.activitiesNote ? '<p class="tp-note">' + esc(L(P.activitiesNote)) + "</p>" : "") : "") +
       '<h4 class="tp-sub">' + (L(H.route) ? L(H.route).replace(/<[^>]+>/g, "") : esc(t("pg.routeEyebrow"))) + "</h4>" +
-      '<div class="tp-route"><div class="rt-map">' + mapSvg + '</div><ol class="rt-stops">' + stopsHtml + "</ol></div>" +
+      '<div class="tp-route' + (P.routeMap ? " has-img" : "") + '"><div class="rt-map">' + mapSvg + '</div><ol class="rt-stops">' + stopsHtml + "</ol></div>" +
       (P.routeTotal ? '<p class="tp-note">' + esc(L(P.routeTotal)) + "</p>" : "");
     set("#pgPanels", tabs.map(function (tb, i) {
       var body;

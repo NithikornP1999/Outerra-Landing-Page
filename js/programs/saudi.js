@@ -69,19 +69,21 @@ window.OUTERRA_PROGRAMS.saudi = {
 
   seas: [ { text: "RED SEA", x: 10, y: 50 } ],
   route: [
-    { code: "S", name: "Jeddah Airport", x: 44, y: 74, drive: null,
+    { code: "1", name: "Jeddah Airport", x: 44, y: 74, drive: null,
       text: { en: "Welcome to Saudi Arabia.", th: "ยินดีต้อนรับสู่ประเทศซาอุดิอาระเบีย" } },
-    { code: "1", name: "Jeddah", x: 32, y: 64, side: "left", drive: null,
+    { code: "2", name: "Jeddah", x: 32, y: 64, side: "left", drive: null,
       text: { en: "Days 2 & 7. The second-largest city and port of the Red Sea.", th: "วันที่ 2 และ 7 เมืองใหญ่อันดับสองของซาอุดิอาระเบีย เมืองท่าแห่งทะเลแดง" } },
-    { code: "2", name: "Madinah", x: 54, y: 40, drive: { en: "4–4.5 hrs", th: "4–4.5 ชั่วโมง" },
+    { code: "3", name: "Madinah", x: 54, y: 40, drive: { en: "4–4.5 hrs", th: "4–4.5 ชั่วโมง" },
       text: { en: "Day 3. The second holiest city in Islam, after Mecca.", th: "วันที่ 3 เมืองศักดิ์สิทธิ์อันดับ 2 ของศาสนาอิสลามรองจากเมกกะ" } },
-    { code: "3", name: "Wadi Al Jinn", x: 66, y: 32, drive: null,
+    { code: "4", name: "Wadi Al Jinn", x: 66, y: 32, drive: null,
       text: { en: "Day 4. A valley known for its \"gravity hill\" illusion.", th: "วันที่ 4 หุบเขาโดดเด่นด้วยปรากฏการณ์ภาพลวงตา \"เนินเขาต้านแรงโน้มถ่วง\"" } },
-    { code: "4", name: "AlUla", x: 38, y: 10, drive: { en: "about 4 hrs", th: "ประมาณ 4 ชั่วโมง" },
+    { code: "5", name: "AlUla", x: 38, y: 10, drive: { en: "about 4 hrs", th: "ประมาณ 4 ชั่วโมง" },
       text: { en: "Days 5 & 6. Ancient civilisations and World Heritage that linked the Arabian Peninsula for over a thousand years.", th: "วันที่ 5 และ 6 ศูนย์กลางอารยธรรมโบราณและแหล่งมรดกโลกที่เชื่อมโยงคาบสมุทรอาหรับมากกว่าพันปี" } },
     { code: "E", name: "Jeddah", x: 32, y: 64, drive: { en: "about 8 hrs", th: "ประมาณ 8 ชั่วโมง" },
       text: { en: "Back to Jeddah before flying home.", th: "กลับสู่เมืองเจดดาห์ ก่อนส่งท้ายกลับประเทศไทย" } }
   ],
+  /* Map from the PDF (page 7). crop = [x, y, width, height] of the map inside the image */
+  routeMap: { src: "assets/img/maps/saudi-route.png", size: [1440, 810], crop: [480, 163, 960, 647], patch: [1335, 752, 36, 32, "rgb(255,252,247)"], hideEnd: true },
   routeTotal: { en: "About 1,550 km in total", th: "ระยะทางทั้งหมดตลอดทริป 1,550 กิโลเมตร" },
 
   days: [
