@@ -1366,3 +1366,18 @@ html[lang="th"] .pv-form-title { font-family: var(--font-th-head); }
 .field-check { display: flex; align-items: flex-end; }
 .field-check label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; cursor: pointer; }
 .field-check input { width: 18px; height: 18px; accent-color: var(--turq-ink); }
+
+/* Text layout pass (2026-12-13): even line lengths, no stray last words,
+   and the highlighted part of a heading moves to a new line as one piece */
+h1, h2, h3, h4, .section-title, .page-title, .hero-title, .pg-title, .club-title, .tp-panel-title, .eyebrow, .pv-form-title { text-wrap: balance; }
+p, li, dd, blockquote, .page-lede, .hero-sub, .section-lede, .club-lede, .pg-tagline { text-wrap: pretty; }
+:is(.section-title, .page-title, .hero-title, .pg-title, .club-title) em { display: inline-block; max-width: 100%; }
+html[lang="th"] :is(.section-title, .page-title, .hero-title, .club-title) em { text-wrap: balance; }
+.btn { text-wrap: balance; }
+.book-card .btn { line-height: 1.35; }
+html[lang="th"] body { line-break: strict; }
+html[lang="th"] :is(p, li) { line-height: 1.75; }
+.page-lede, .section-lede, .club-lede { max-width: 60ch; }
+.vs-head .section-lede { margin-left: auto; margin-right: auto; }
+.page-lede, .section-lede, .club-lede, .hero-sub, .pg-tagline, .pv-benefits p, .blog-empty p { text-wrap: balance; }
+.nb { white-space: nowrap; }
