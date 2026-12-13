@@ -62,7 +62,7 @@ window.OUTERRA = {
       name:    { en: "Jordan: Where Iconic Culture Meets Natural Diversity", th: "จอร์แดน: เมื่อวัฒนธรรมระดับตำนาน พบกับธรรมชาติที่หลากหลาย" },
       departures: [
         { start: "2027-02-13", end: "2027-02-20", group: "A" },
-        { start: "2027-02-20", end: "2027-02-27", group: "B" }
+        { start: "2027-02-20", end: "2027-02-27", group: "B", img: "assets/img/stock/jordan-wadirum.jpg" }
       ]
     },
     {
@@ -77,7 +77,7 @@ window.OUTERRA = {
       name:    { en: "Saudi Arabia: Where Tradition Meets Modernity", th: "ซาอุดิอาระเบีย: เมื่อความศักดิ์สิทธิ์ พบกับความทันสมัย" },
       departures: [
         { start: "2027-03-13", end: "2027-03-21", group: "A" },
-        { start: "2027-03-20", end: "2027-03-28", group: "B" }
+        { start: "2027-03-20", end: "2027-03-28", group: "B", img: "assets/img/stock/saudi-elephant-day.jpg" }
       ]
     },
     {
@@ -91,9 +91,9 @@ window.OUTERRA = {
       country: { en: "Oman", th: "โอมาน" },
       name:    { en: "Oman: Hidden Gem of the Middle East", th: "โอมาน: อัญมณีที่ซ่อนอยู่แห่งตะวันออกกลาง" },
       departures: [
-        { start: "2027-01-16", end: "2027-01-23", group: "A", seats: 0 },
-        { start: "2027-02-13", end: "2027-02-21", group: "B", seats: 0 },
-        { start: "2027-05-01", end: "2027-05-08", group: "C" }
+        { start: "2027-01-16", end: "2027-01-23", group: "A", seats: 0, img: "assets/img/stock/oman-bimmah.jpg" },
+        { start: "2027-02-13", end: "2027-02-21", group: "B", seats: 0, img: "assets/img/stock/oman-wahiba.jpg" },
+        { start: "2027-05-01", end: "2027-05-08", group: "C", img: "assets/img/stock/oman-jebelshams.jpg" }
       ]
     },
 

@@ -78,7 +78,7 @@ window.OUTERRA_PROGRAMS.jordan = {
   routeTotal: { en: "7 stops across Jordan, north to south", th: "7 จุดหมาย ตลอดเส้นทางทั่วจอร์แดน" },
 
   days: [
-    { day: 1, place: { en: "Arrival in Amman", th: "เดินทางถึงอัมมาน" },
+    { day: 1, photos: ["assets/img/stock/jordan-amman-theatre.jpg"], place: { en: "Arrival in Amman", th: "เดินทางถึงอัมมาน" },
       items: [
         { time: "16:30", en: "Pick-up at the airport.", th: "รับรถจากสนามบิน" },
         { time: "17:15", en: "Check in to the hotel and dinner.", th: "เช็คอินเข้าที่พัก และรับประทานอาหารเย็น" }
@@ -91,7 +91,7 @@ window.OUTERRA_PROGRAMS.jordan = {
         { time: { en: "Evening", th: "เย็น" }, en: "Check in, float in the Dead Sea at sunset and try a Dead Sea mud wrap.", th: "เช็คอินเข้าที่พัก แช่ทะเลสาบเดดซีชมพระอาทิตย์ตก และพอกโคลนจากทะเลสาบเดดซี" }
       ],
       stay: { en: "Dead Sea", th: "เดดซี" } },
-    { day: 3, place: { en: "Al Karak – King's Highway – Wadi Rum", th: "เครัค – ทางหลวงแห่งกษัตริย์ – วาดิรัม" },
+    { day: 3, photos: ["assets/img/stock/jordan-kerak-castle.jpg"], place: { en: "Al Karak – King's Highway – Wadi Rum", th: "เครัค – ทางหลวงแห่งกษัตริย์ – วาดิรัม" },
       items: [
         { time: "10:00", en: "Check out.", th: "เช็คเอาท์และออกจากที่พัก" },
         { time: "12:00", en: "Lunch, then Kerak Castle, a large Crusader-era fortress, and St. George Greek Orthodox Church, home of the oldest mosaic map.", th: "แวะรับประทานอาหารกลางวัน เที่ยว Kerak Castle ป้อมปราการยุคกลางขนาดใหญ่ในสมัยสงครามครูเสด และ St. George Greek Orthodox Church โบสถ์คริสต์นิกายออร์ธอดอกซ์ ที่ประดิษฐานแผนที่โมเสกที่เก่าแก่ที่สุด" },
@@ -100,7 +100,7 @@ window.OUTERRA_PROGRAMS.jordan = {
         { time: "18:00", en: "Explore Wadi Rum and watch the stars at night.", th: "สำรวจ Wadi Rum ชมดาวตอนกลางคืน" }
       ],
       stay: { en: "Wadi Rum", th: "วาดิรัม" } },
-    { day: 4, place: { en: "Wadi Rum – Petra", th: "วาดิรัม – เพตรา" },
+    { day: 4, photos: ["assets/img/stock/jordan-wadirum-bridge.jpg"], place: { en: "Wadi Rum – Petra", th: "วาดิรัม – เพตรา" },
       items: [
         { time: "08:30", en: "4WD desert tour: the Nabataean Temple, film locations of Star Wars, Dune and The Martian, the Red Sand Dune and Lawrence's Spring with its ancient inscriptions, and a camel ride.", th: "เริ่มทัวร์ทะเลทราย 4WD ทะเลทรายวาดิรัม ชม Nabataean Temple ศาสนสถานดั้งเดิมของชาวนาบาเทียน ชมสถานที่ถ่ายทำภาพยนตร์ Hollywood อย่าง Star Wars, Dune และ The Martian ชม Red Sand Dune และ Lawrence's Spring ภาพขีดเขียนสมัยโบราณ และขี่อูฐ Wadi Rum" },
         { time: "12:00", en: "Lunch.", th: "รับประทานอาหารเที่ยง" },
@@ -111,7 +111,7 @@ window.OUTERRA_PROGRAMS.jordan = {
         { time: "20:30", en: "Optional: Petra by Night.", th: "(Optional) Petra Night" }
       ],
       stay: { en: "Petra", th: "เพตรา" } },
-    { day: 5, place: { en: "Petra – Ma'in Hot Springs – Amman", th: "เพตรา – น้ำพุร้อนมาอิน – อัมมาน" },
+    { day: 5, photos: ["assets/img/stock/jordan-petra-monastery.jpg"], place: { en: "Petra – Ma'in Hot Springs – Amman", th: "เพตรา – น้ำพุร้อนมาอิน – อัมมาน" },
       items: [
         { time: "07:00", en: "Little Petra.", th: "เริ่มเที่ยวและถ่ายรูป Little Petra" },
         { time: "07:30", en: "Back Road car to the start of the walk.", th: "นั่งรถ Back Road Car ส่งไปยังจุดเดินแรก" },
@@ -133,7 +133,7 @@ window.OUTERRA_PROGRAMS.jordan = {
         { time: "17:30", en: "Back to the hotel in Amman.", th: "กลับที่พัก Amman" }
       ],
       stay: { en: "Amman", th: "อัมมาน" } },
-    { day: 7, place: { en: "Departure", th: "เดินทางกลับ" },
+    { day: 7, photos: ["assets/img/stock/jordan-amman-downtown.jpg"], place: { en: "Departure", th: "เดินทางกลับ" },
       items: [
         { time: "12:00", en: "Lunch.", th: "รับประทานอาหารเที่ยง" },
         { time: "13:00", en: "Check in at Queen Alia International Airport for the flight home.", th: "เช็คอินที่สนามบิน เตรียมตัวกลับบ้าน" }

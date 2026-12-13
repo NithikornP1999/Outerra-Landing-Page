@@ -112,7 +112,7 @@
         var end = parseDate(dep.end) || addDays(start, Math.max(trip.days, 1) - 1);
         DEPARTURES.push({
           trip: trip, iso: isoOf(start), start: start, end: end, group: dep.group || "",
-          seats: dep.seats === undefined ? null : dep.seats, price: dep.price || trip.price, note: dep.note || null
+          seats: dep.seats === undefined ? null : dep.seats, price: dep.price || trip.price, note: dep.note || null, img: dep.img || trip.img
         });
       });
     });
@@ -379,7 +379,7 @@
     return (
       '<li class="dep' + (d.seats === 0 ? " is-soldout" : "") + '">' +
         '<div class="dep-date"><span class="dep-day">' + d.start.getDate() + '</span><span class="dep-mon">' + esc(monthName(d.start.getMonth(), "short")) + "</span></div>" +
-        (showTrip ? '<img class="dep-thumb" src="' + esc(trip.img) + '" alt="" loading="lazy" width="96" height="96">' : "") +
+        (showTrip ? '<img class="dep-thumb" src="' + esc(d.img) + '" alt="" loading="lazy" width="96" height="96">' : "") +
         '<div class="dep-info">' +
           groupLabel + title +
           '<p class="dep-range">' + (showTrip ? esc(dayMonth(d.start) + " – " + dayMonth(d.end)) + " · " : "") +
