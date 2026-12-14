@@ -14,7 +14,7 @@ Photos below come from Openverse (openverse.org) and are CC0 or public domain: f
 | stock/oman-misfat.jpg | Misfat Al Abriyeen Village, Oman | Broc | CC0 | https://commons.wikimedia.org/w/index.php?curid=143012202 |
 | stock/oman-muttrah-street.jpg | Corniche Streetscape Muttrah | Izeberg007 | CC0 | https://commons.wikimedia.org/w/index.php?curid=178617283 |
 | stock/oman-opera-house.jpg |  | - | CC0 | https://www.rawpixel.com/image/5956737/free-public-domain-cc0-photo |
-| stock/saudi-jeddah-fountain.jpg | King Fahd’s Fountain 2025 | ほっきー | CC0 | https://commons.wikimedia.org/w/index.php?curid=172682378 |
 | stock/saudi-quba-mosque.jpg | Free Quba Mosque outskirts Medina | - | CC0 | https://www.rawpixel.com/image/5902703/photo-image-public-domain-free-building |
 | stock/saudi-alula-valley.jpg | Elephant Rock | MNmagic | PDM | https://www.flickr.com/photos/21416599@N08/49712771757 |
 | stock/saudi-jeddah-albalad.jpg | Jeddah Downtown | MNmagic | PDM | https://www.flickr.com/photos/21416599@N08/51676548694 |
+| stock/saudi-jeddah-airport.jpg | Air Atlanta Europe Boeing 777-200ER (Saudia livery) | Lewisair | CC0 | https://commons.wikimedia.org/w/index.php?curid=162637048 |

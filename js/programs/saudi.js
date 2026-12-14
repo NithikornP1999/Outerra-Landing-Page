@@ -19,7 +19,7 @@ window.OUTERRA_PROGRAMS.saudi = {
     cta:      { en: "Reserve your place in <em>Saudi Arabia</em>", th: "จองที่นั่งทริป<em>ซาอุดิอาระเบีย</em>" }
   },
   flights: [
-    { airline: { en: "Group A: Oman Air, Air Arabia, Etihad or Qatar Airways, Bangkok (BKK) – Jeddah (JED)", th: "กรุ๊ป A: โอมาน แอร์, แอร์ อาระเบีย, เอติฮัด หรือ กาตาร์ แอร์เวย์ · กรุงเทพฯ (BKK) – เจดดาห์ (JED)" } },
+    { airline: { en: "Group A: Oman Air, Air Arabia, Etihad or Qatar Airways to Jeddah (JED)", th: "กรุ๊ป A: โอมาน แอร์, แอร์ อาระเบีย, เอติฮัด หรือ กาตาร์ แอร์เวย์ · บินสู่เจดดาห์ (JED)" } },
     { airline: { en: "Group B: Oman Air, Air Arabia or Qatar Airways", th: "กรุ๊ป B: โอมาน แอร์, แอร์ อาระเบีย หรือ กาตาร์ แอร์เวย์" } }
   ],
 
@@ -87,7 +87,7 @@ window.OUTERRA_PROGRAMS.saudi = {
   routeTotal: { en: "About 1,550 km in total", th: "ระยะทางทั้งหมดตลอดทริป 1,550 กิโลเมตร" },
 
   days: [
-    { day: 1, photos: ["assets/img/stock/saudi-jeddah-fountain.jpg"], place: { en: "Arrival in Jeddah", th: "เดินทางถึงเจดดาห์" },
+    { day: 1, photos: ["assets/img/stock/saudi-jeddah-airport.jpg"], place: { en: "Arrival in Jeddah", th: "เดินทางถึงเจดดาห์" },
       items: [
         { time: "", en: "Airport pick-up, dinner and check in.", th: "รับรถจากสนามบิน มุ่งหน้ารับประทานอาหารเย็นและเช็คอินเข้าที่พัก" }
       ],

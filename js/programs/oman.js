@@ -20,8 +20,8 @@ window.OUTERRA_PROGRAMS.oman = {
   },
   flights: [
     { airline: { en: "Oman Air (nonstop)", th: "โอมาน แอร์ (Oman Air) บินตรง" },
-      times: { en: "Out: BKK 9:00 → MCT 12:10 (6 h 10 min) · Back: MCT 22:00 → BKK 6:45 next day (5 h 45 min)",
-               th: "ขาไป: BKK 9:00 → MCT 12:10 (6 ชม. 10 นาที) · ขากลับ: MCT 22:00 → BKK 6:45 วันถัดไป (5 ชม. 45 นาที)" } }
+      times: { en: "Arrive Muscat (MCT) 12:10 · Depart Muscat (MCT) 22:00",
+               th: "ถึงมัสกัต (MCT) 12:10 · ออกจากมัสกัต (MCT) 22:00" } }
   ],
   privateNote: { en: "Private group? Choose your own dates and we will plan the trip around you.",
                  th: "Private Group สามารถระบุวันเดินทางได้เลย" },
@@ -139,7 +139,7 @@ window.OUTERRA_PROGRAMS.oman = {
         { time: "19:00", en: "Dinner.", th: "รับประทานอาหารเย็น" }
       ],
       stay: { en: "Hotel in Muscat", th: "โรงแรมในกรุงมัสกัต" } },
-    { day: 8, photos: ["assets/img/stock/oman-opera-house.jpg"], place: { en: "Muscat – Bangkok", th: "มัสกัต – กรุงเทพฯ" },
+    { day: 8, photos: ["assets/img/stock/oman-opera-house.jpg"], place: { en: "Muscat – Departure", th: "มัสกัต – เดินทางกลับ" },
       items: [
         { time: "09:00", en: "Royal Opera House Muscat, the first opera house on the Arabian Peninsula.", th: "แวะ Royal Opera House Muscat โรงอุปรากรแห่งแรกในคาบสมุทรอาหรับ" },
         { time: "12:00", en: "Lunch in Muscat.", th: "รับประทานอาหารกลางวันที่มัสกัต" },

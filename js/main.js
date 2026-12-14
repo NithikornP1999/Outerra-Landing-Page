@@ -199,8 +199,7 @@
       '<span class="price-now">' + price(main) + "</span>";
   }
   function priceExtraHtml(trip) {
-    return (trip.priceGroup8 ? '<span class="price-note">' + esc(t("pkg.group8", { p: price(trip.priceGroup8) })) + "</span>" : "") +
-      (trip.flightsIncluded === false ? '<span class="price-note">' + esc(t("pkg.exFlights")) + "</span>" : "");
+    return trip.minGroup ? '<span class="price-note">' + esc(t("pg.priceMin", { n: trip.minGroup })) + "</span>" : "";
   }
 
   /* ---------- HOME ---------- */
@@ -452,8 +451,7 @@
     if (trip) {
       set("#bookRegular", trip.priceRegular ? "<s>" + price(trip.priceRegular) + "</s>" : "");
       set("#bookPrice", price(trip.price));
-      set("#bookGroup8", (trip.priceGroup8 ? esc(t("pkg.group8", { p: price(trip.priceGroup8) })) + " · " : "") +
-        esc(t("pg.priceMin", { n: trip.minGroup || 4 })) + (trip.flightsIncluded === false ? " · " + esc(t("pkg.exFlights")) : ""));
+      set("#bookGroup8", esc(t("pg.priceMin", { n: trip.minGroup || 4 })));
       var fact = function (icon, k, v) {
         return '<div><dt><svg class="icon" aria-hidden="true"><use href="#' + icon + '"/></svg>' + esc(t(k)) + "</dt><dd>" + esc(v) + "</dd></div>";
       };
@@ -612,9 +610,9 @@
     // Price
     if (trip) {
       set("#pgPriceRegular", trip.priceRegular ? esc(t("pkg.regular")) + " <s>" + price(trip.priceRegular) + "</s>" : "");
-      set("#pgPriceLabel", esc(t("pg.priceMin", { n: trip.minGroup || 4 })));
+      set("#pgPriceLabel", "");
       set("#pgPrice", price(trip.price));
-      set("#pgPriceGroup8", trip.priceGroup8 ? esc(t("pg.price8")) + " <strong>" + price(trip.priceGroup8) + "</strong>" : "");
+      set("#pgPriceGroup8", esc(t("pg.priceMin", { n: trip.minGroup || 4 })));
       set("#ctaPrice", price(trip.price));
     }
     set("#pgPriceNote", esc(L(P.priceNote)));

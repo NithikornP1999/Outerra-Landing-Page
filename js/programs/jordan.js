@@ -19,7 +19,7 @@ window.OUTERRA_PROGRAMS.jordan = {
     cta:      { en: "Reserve your place in <em>Jordan</em>", th: "จองที่นั่งทริป<em>จอร์แดน</em>" }
   },
   flights: [
-    { airline: { en: "Air Arabia or Etihad, Bangkok (BKK) – Amman (AMM)", th: "แอร์ อาระเบีย (Air Arabia) หรือ เอติฮัด (Etihad) · กรุงเทพฯ (BKK) – อัมมาน (AMM)" } }
+    { airline: { en: "Air Arabia or Etihad to Amman (AMM)", th: "แอร์ อาระเบีย (Air Arabia) หรือ เอติฮัด (Etihad) · บินสู่อัมมาน (AMM)" } }
   ],
 
   whyTitle: { en: "Why Jordan?", th: "ทำไมไป...จอร์แดน?" },
