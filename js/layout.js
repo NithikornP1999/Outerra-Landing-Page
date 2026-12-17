@@ -85,6 +85,7 @@
 
   var footer =
     '<footer class="site-footer">' +
+      '<p class="fg-footer-word" aria-hidden="true">Outerra</p>' +
       '<div class="container footer-grid">' +
         '<div class="footer-brand">' +
           '<p class="footer-logo"><span class="brand-lockup"><img src="assets/logo/mark-white.png" alt="" width="886" height="254" loading="lazy"><span class="brand-name">Outerra</span><span class="brand-sub">Travels</span></span></p>' +
